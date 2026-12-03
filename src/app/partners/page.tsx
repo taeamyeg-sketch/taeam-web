@@ -59,7 +59,7 @@ const VERIFY = [
 // changes, this table changes with it, and so does the printed sheet.
 const RATES = [
   { label: "Uber Eats, SkipTheDishes, DoorDash", rate: "20% to 30%", tone: "them" },
-  { label: "Your first three months on Taeam", rate: "12%", tone: "key" },
+  { label: "Your first three months after launch", rate: "12%", tone: "key" },
   { label: "From month four, 100+ orders a month", rate: "15%", tone: "us" },
   { label: "From month four, below 100", rate: "17%", tone: "us" },
 ] as const;
@@ -82,11 +82,11 @@ const NEEDS = [
   },
   {
     title: "Your supplier",
-    copy: "Their name, a copy of the halal certificate you already keep, and one recent invoice.",
+    copy: "Before launch: their name, a copy of the halal certificate you already keep, and one recent invoice.",
   },
   {
-    title: "Twenty minutes",
-    copy: "One signature, one test order through the kitchen, and you are live.",
+    title: "Sign now",
+    copy: "Sign the partner agreement today to lock in founding rates. Your three months start the day we launch, not the day you sign.",
   },
 ];
 
@@ -99,19 +99,27 @@ const NEEDS = [
 const ANSWERS = [
   {
     q: "Are there any other fees?",
-    a: "No. The commission is the only thing we take. There are no processing, transaction, monthly or setup fees, and you pay nothing for the tablet or for the menu page and photos we build for you.",
+    a: "No. The commission is the only ongoing charge. There are no processing, transaction, monthly or setup fees, and you pay nothing for the tablet or for the menu page and photos we build for you. The one optional extra is a kitchen printer from us, at $25 once.",
   },
   {
     q: "Do we need our own tablet?",
     a: "No. We bring you one set up and ready, and orders come through on it. If you would rather run it on a tablet you already have, that works too.",
   },
   {
+    q: "Do we need a printer?",
+    a: "No. Orders come through on the tablet. If you want paper tickets, use a printer you already have, or we lend you one for a one-time $25, taken from your first payout. It stays ours and comes back if you leave; a printer that does not come back costs $50.",
+  },
+  {
     q: "Is the 12% permanent?",
-    a: "It runs for your first three months. After that it is 15% if you are doing 100 or more orders a month, and 17% below that. If you want a longer founding term, say so and we will talk about it.",
+    a: "It runs for your first three months after launch. After that it is 15% if you are doing 100 or more orders a month, and 17% below that. If you want a longer founding term, say so and we will talk about it.",
   },
   {
     q: "Is there a contract or exclusivity?",
     a: "There is a partner agreement to sign, and no exclusivity anywhere in it. Stay on every other platform you are on. There is no minimum term and no cancellation fee, so you can leave whenever you want.",
+  },
+  {
+    q: "Can we sign before you launch?",
+    a: "Yes, and that is how founding rates are locked in. Nothing is charged and no orders come in until launch, your three months at 12% start the day we launch, and you can still leave at any time. The halal paperwork comes after you sign.",
   },
   {
     q: "How often do we get paid?",
@@ -247,11 +255,11 @@ export default function PartnersPage() {
           <Reveal delay={150}>
             <div className="mt-5 flex flex-col gap-3 text-sm text-ink-mute sm:flex-row sm:items-center sm:justify-between">
               <span>
-                The commission is the only thing we take. There are no processing
+                The commission is the only ongoing charge. There are no processing
                 or monthly fees, and we tell you whenever your rate changes.
               </span>
               <span className="shrink-0 font-semibold text-ink">
-                No upfront cost · Tablet on loan · No exclusivity · Cancel anytime
+                No upfront cost · Tablet on loan · Printer $25, optional · No exclusivity · Cancel anytime
               </span>
             </div>
           </Reveal>
@@ -412,11 +420,12 @@ export default function PartnersPage() {
         <Reveal>
           <div className="rounded-xl bg-cream-deep px-6 py-14 sm:py-16">
             <h2 className="mx-auto max-w-2xl text-3xl font-black uppercase leading-tight tracking-tight text-ink sm:text-4xl">
-              Launching this fall.
+              Sign now. Start at launch.
             </h2>
             <p className="mx-auto mt-3 max-w-md leading-relaxed text-ink-mute">
-              Founding rates are for the kitchens that open with us. Call and we
-              will walk your menu together.
+              Founding rates are for the kitchens that sign before we open, and
+              your three months start the day we launch. Call and we will walk
+              your menu together.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-5">
               <a
