@@ -42,6 +42,10 @@ const linkClass =
  * on Agora, and the retention lines. Mirrors privacy policy version 2026-11
  * in the app.
  *
+ * 2026-12-04: restaurants on their own point-of-sale system (Square first):
+ * what the ticket carries and who holds it. Mirrors privacy policy version
+ * 2026-12 in the app.
+ *
  * The section ids are load-bearing: they are the anchors this page has always
  * published, so /privacy-policy#sharing and #cookies still resolve.
  */
@@ -50,7 +54,7 @@ export default function PrivacyPolicyPage() {
     <LegalShell
       current="/privacy-policy"
       title="Privacy Policy"
-      updated="November 17, 2026"
+      updated="December 4, 2026"
       intro={
         <>
           This is the plain-English version of how Taeam handles your info. We
@@ -144,6 +148,15 @@ export default function PrivacyPolicyPage() {
           allergy instructions you wrote, so they can prepare your food. They
           do not get your address, your phone number, or your orders from
           anywhere else.
+        </p>
+        <p>
+          Some restaurants take Taeam orders on their own point-of-sale system,
+          such as Square. For those restaurants, we send the order to that
+          system so it prints in their kitchen: your first name, the items, and
+          any instructions you wrote. That system&apos;s provider holds the
+          ticket for the restaurant, under the restaurant&apos;s own agreement
+          with it. It does not get your address, phone number, email or payment
+          details.
         </p>
         <p>
           Drivers get the delivery address, your name, and a way to reach you
