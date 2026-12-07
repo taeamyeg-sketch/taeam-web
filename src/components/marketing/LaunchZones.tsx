@@ -7,8 +7,8 @@ import { LaunchZonesMap } from "./LaunchZonesMap";
  * The taeam.ca "TAEAM LAUNCH" section, carried into the product site. Dark
  * brand island that flows straight out of the hero's black diagonal: the
  * Edmonton launch story on the left, the real city on the right — a dark-mode
- * Leaflet map with the live delivery zones glowing gold over the actual
- * street grid (see LaunchZonesMap).
+ * Leaflet map of the whole city with its street grid tinted gold
+ * (see LaunchZonesMap).
  */
 export function LaunchZones() {
   return (
@@ -34,11 +34,12 @@ export function LaunchZones() {
               trust.
             </p>
             <p>
-              We&apos;re starting in{" "}
-              <strong className="font-semibold text-gold">Edmonton</strong>{" "}
-              and growing restaurant by restaurant. The gold on the map is
-              where we deliver today. St. Albert, Sherwood Park and Leduc
-              light up as kitchens near them join.
+              We&apos;re bringing halal restaurants to{" "}
+              <strong className="font-semibold text-gold">
+                every part of Edmonton
+              </strong>
+              , north, south, east and west, so wherever you live there&apos;s
+              something good close by.
             </p>
           </div>
 
@@ -60,11 +61,10 @@ export function LaunchZones() {
             <LaunchZonesMap className="h-[420px] sm:h-[500px]" />
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-t border-noir-line px-5 py-3.5 text-[11px] font-semibold">
               <span className="inline-flex items-center gap-2 uppercase tracking-[0.14em] text-gold">
-                <span aria-hidden className="h-2.5 w-2.5 rounded-[3px] border border-gold bg-gold/15" />
-                Delivering now
+                Edmonton
               </span>
               <span className="text-white/40">
-                Grows with every kitchen that joins.
+                One neighbourhood at a time.
               </span>
             </div>
           </div>
