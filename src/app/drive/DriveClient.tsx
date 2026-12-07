@@ -26,7 +26,7 @@ const PERKS = [
   {
     icon: <MapPin className="h-6 w-6" weight="bold" />,
     title: 'Orders you actually know',
-    desc: 'North and South Edmonton to start. Familiar streets, quick runs.',
+    desc: 'Edmonton to start. Familiar streets, quick runs.',
   },
   {
     icon: <Clock className="h-6 w-6" weight="bold" />,

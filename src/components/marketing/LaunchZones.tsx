@@ -35,10 +35,10 @@ export function LaunchZones() {
             </p>
             <p>
               We&apos;re starting in{" "}
-              <strong className="font-semibold text-gold">
-                North and South Edmonton
-              </strong>
-              , growing street by street and restaurant by restaurant.
+              <strong className="font-semibold text-gold">Edmonton</strong>{" "}
+              and growing restaurant by restaurant. The gold on the map is
+              where we deliver today. St. Albert, Sherwood Park and Leduc
+              light up as kitchens near them join.
             </p>
           </div>
 
@@ -61,10 +61,10 @@ export function LaunchZones() {
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-t border-noir-line px-5 py-3.5 text-[11px] font-semibold">
               <span className="inline-flex items-center gap-2 uppercase tracking-[0.14em] text-gold">
                 <span aria-hidden className="h-2.5 w-2.5 rounded-[3px] border border-gold bg-gold/15" />
-                Launch zones
+                Delivering now
               </span>
               <span className="text-white/40">
-                More of the city unlocks as kitchens onboard.
+                Grows with every kitchen that joins.
               </span>
             </div>
           </div>

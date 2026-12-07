@@ -7,7 +7,7 @@ Key facts:
 - Name: Taeam, pronounced "tay-em". It comes from طعام, the Arabic word for food. People who hear the name sometimes spell it Tayem, Taam or Ta'am. It is a brand name, not a misspelling of "team".
 - Tagline: Taste the trust (Arabic: طعم الثقة).
 - What it is: a food delivery app where every restaurant is halal. Each restaurant signs that its kitchen is halal only, Taeam checks the paperwork behind that promise, and each restaurant page shows where that check stands (Under review, Owner's word, Third-party certified or Taeam Verified).
-- Where: Edmonton, Alberta. Launching first in North and South Edmonton, then growing across the city.
+- Where: Edmonton, Alberta. Launching in Edmonton first, then growing across the region (St. Albert, Sherwood Park, Leduc) as restaurants join.
 - Status: pre-launch. Customers and drivers can join the waitlist on the website.
 - Company: Taeam Technologies Inc., Edmonton, Alberta.
 - Contact: contact@taeam.ca

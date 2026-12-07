@@ -6,59 +6,70 @@ import "leaflet/dist/leaflet.css";
 import { cartoTiles } from "@/lib/basemap";
 
 /**
- * The real Edmonton, dark. A non-interactive Leaflet map on CARTO dark-matter
- * tiles (actual roads, dark register) framed wide enough that the Anthony
- * Henday ring reads around the city, with the two launch zones drawn as
- * glowing gold overlays — translucent fill so the street grid shows through
- * the "hologram".
+ * The real Edmonton region, dark. A non-interactive Leaflet map on CARTO
+ * dark-matter tiles, with where Taeam delivers TODAY drawn as one glowing gold
+ * shape, translucent so the street grid shows through.
  *
- * The zone shapes are traced from the founder's Google My Maps drawing (north:
- * the dome over Castle Downs/Griesbach/Londonderry down to the Yellowhead;
- * south: The Grange arm across Windermere/Twin Brooks/Mill Woods to Tamarack).
- * They're the marketing picture — the delivery_zones address check stays the
- * authority on what's actually deliverable.
+ * The shape is not hand-drawn. It comes live from the database function
+ * `website_delivery_area()` (migration 20261206_01): the merged delivery
+ * circle around every customer-visible, non-test restaurant, using the same
+ * road-distance rule checkout enforces. So it grows on its own as kitchens
+ * join in new parts of the region; nothing here needs editing when that
+ * happens. If the call fails, a fallback circle around the first partner
+ * kitchen (Barcelos Gateway) is drawn instead.
+ *
+ * The frame is fixed on the wider region (St. Albert, Sherwood Park and Leduc
+ * all in view, named by the basemap's own labels), so the gap between "today"
+ * and "the whole metro" is visible and the gold visibly spreads as it fills in.
  */
 
-const NORTH_ZONE: [number, number][] = [
-  [53.572, -113.652],
-  [53.612, -113.636],
-  [53.642, -113.596],
-  [53.658, -113.543],
-  [53.659, -113.488],
-  [53.649, -113.437],
-  [53.628, -113.398],
-  [53.598, -113.365],
-  [53.57, -113.346],
-  [53.564, -113.41],
-  [53.568, -113.492],
-  [53.57, -113.58],
+const REGION_BOUNDS: [number, number][] = [
+  [53.25, -113.72], // south-west, past Leduc
+  [53.68, -113.22], // north-east, past St. Albert and Sherwood Park
 ];
 
-const SOUTH_ZONE: [number, number][] = [
-  [53.518, -113.658],
-  [53.518, -113.61],
-  [53.516, -113.578],
-  [53.494, -113.566],
-  [53.492, -113.52],
-  [53.494, -113.458],
-  [53.496, -113.408],
-  [53.492, -113.352],
-  [53.48, -113.34],
-  [53.461, -113.347],
-  [53.453, -113.38],
-  [53.451, -113.44],
-  [53.45, -113.505],
-  [53.444, -113.548],
-  [53.449, -113.585],
-  [53.462, -113.61],
-  [53.478, -113.638],
-  [53.5, -113.655],
-];
+// Fallback only: 15 km by road (straight line x 1.3) around Barcelos Gateway,
+// which is what the live function returned on 2026-12-06.
+const FALLBACK_CENTER: [number, number] = [53.470395, -113.491433];
+const FALLBACK_RADIUS_M = (15 / 1.3) * 1000;
 
-const ZONES = [
-  { name: "Edmonton North", points: NORTH_ZONE, label: [53.612, -113.498] as [number, number] },
-  { name: "Edmonton South", points: SOUTH_ZONE, label: [53.472, -113.48] as [number, number] },
-];
+type GeoJsonArea =
+  | { type: "Polygon"; coordinates: number[][][] }
+  | { type: "MultiPolygon"; coordinates: number[][][][] };
+
+async function fetchDeliveryArea(): Promise<GeoJsonArea | null> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) return null;
+  const res = await fetch(`${url}/rest/v1/rpc/website_delivery_area`, {
+    method: "POST",
+    headers: {
+      apikey: key,
+      Authorization: `Bearer ${key}`,
+      "Content-Type": "application/json",
+    },
+    body: "{}",
+  });
+  if (!res.ok) return null;
+  const body = (await res.json()) as { area?: GeoJsonArea | null };
+  const area = body?.area;
+  if (!area || (area.type !== "Polygon" && area.type !== "MultiPolygon")) {
+    return null;
+  }
+  return area;
+}
+
+/** GeoJSON [lng, lat] rings → Leaflet [lat, lng] polygons. */
+function toLeafletPolygons(area: GeoJsonArea): [number, number][][][] {
+  const polys = area.type === "Polygon" ? [area.coordinates] : area.coordinates;
+  return polys.map((rings) =>
+    rings.map((ring) =>
+      ring
+        .filter((p) => Number.isFinite(p[0]) && Number.isFinite(p[1]))
+        .map((p) => [p[1], p[0]] as [number, number]),
+    ),
+  );
+}
 
 function ensureZoneStyles() {
   if (document.getElementById("tz-launch-map-styles")) return;
@@ -99,7 +110,10 @@ export function LaunchZonesMap({ className }: { className?: string }) {
     let cancelled = false;
     ensureZoneStyles();
 
-    import("leaflet").then((leaflet) => {
+    Promise.all([
+      import("leaflet"),
+      fetchDeliveryArea().catch(() => null),
+    ]).then(([leaflet, area]) => {
       const Lmod =
         (leaflet as unknown as { default?: typeof L }).default ??
         (leaflet as unknown as typeof L);
@@ -118,34 +132,39 @@ export function LaunchZonesMap({ className }: { className?: string }) {
         zoomSnap: 0.25,
       });
 
-      Lmod.tileLayer(
-        cartoTiles("dark_all"),
-        { subdomains: "abcd", maxZoom: 20 },
-      ).addTo(map);
+      Lmod.tileLayer(cartoTiles("dark_all"), {
+        subdomains: "abcd",
+        maxZoom: 20,
+      }).addTo(map);
 
-      ZONES.forEach((z) => {
-        Lmod.polygon(z.points, {
-          color: "#eea742",
-          weight: 2,
-          fillColor: "#eea742",
-          fillOpacity: 0.14,
-        }).addTo(map);
-        Lmod.marker(z.label, {
-          interactive: false,
-          icon: Lmod.divIcon({
-            className: "",
-            iconSize: [0, 0],
-            html: `<span class="tz-zone-label">${z.name}</span>`,
-          }),
-        }).addTo(map);
-      });
+      const style = {
+        color: "#eea742",
+        weight: 2,
+        fillColor: "#eea742",
+        fillOpacity: 0.14,
+      };
 
-      // Frame wide: generous padding pulls the view out past the zones so the
-      // whole Henday ring is in the picture, not just the two shapes.
-      map.fitBounds([...NORTH_ZONE, ...SOUTH_ZONE], {
-        padding: [56, 56],
-        maxZoom: 10.75,
-      });
+      const shape = area
+        ? Lmod.polygon(toLeafletPolygons(area), style)
+        : Lmod.circle(FALLBACK_CENTER, { ...style, radius: FALLBACK_RADIUS_M });
+      shape.addTo(map);
+
+      map.fitBounds(REGION_BOUNDS, { padding: [16, 16] });
+
+      // Label the gold where it is, after the frame is set. With one shape the
+      // label sits at its middle; with several, at the middle of the largest.
+      const target =
+        shape instanceof Lmod.Polygon
+          ? largestPart(Lmod, shape)
+          : shape.getBounds();
+      Lmod.marker(target.getCenter(), {
+        interactive: false,
+        icon: Lmod.divIcon({
+          className: "",
+          iconSize: [0, 0],
+          html: `<span class="tz-zone-label">Delivering now</span>`,
+        }),
+      }).addTo(map);
 
       mapRef.current = map;
       requestAnimationFrame(() => map.invalidateSize());
@@ -159,7 +178,11 @@ export function LaunchZonesMap({ className }: { className?: string }) {
   }, [visible]);
 
   return (
-    <div className={`tz-map relative ${className ?? ""}`}>
+    <div
+      className={`tz-map relative ${className ?? ""}`}
+      role="img"
+      aria-label="Map of the Edmonton region. The gold area shows where Taeam delivers today."
+    >
       <div ref={el} className="h-full w-full" />
       {/* Vignette: sinks the tile edges into the noir panel so the map reads
           as part of the section, not an embedded widget. */}
@@ -172,4 +195,24 @@ export function LaunchZonesMap({ className }: { className?: string }) {
       </span>
     </div>
   );
+}
+
+/** Bounds of the biggest outer ring, so the label never lands in a sliver. */
+function largestPart(Lmod: typeof L, poly: L.Polygon): L.LatLngBounds {
+  const latlngs = poly.getLatLngs() as L.LatLng[][] | L.LatLng[][][];
+  const outers: L.LatLng[][] = Array.isArray(latlngs[0]?.[0])
+    ? (latlngs as L.LatLng[][][]).map((p) => p[0])
+    : [(latlngs as L.LatLng[][])[0]];
+  let best = Lmod.latLngBounds(outers[0]);
+  let bestSize = 0;
+  for (const ring of outers) {
+    const b = Lmod.latLngBounds(ring);
+    const size =
+      (b.getNorth() - b.getSouth()) * (b.getEast() - b.getWest());
+    if (size > bestSize) {
+      best = b;
+      bestSize = size;
+    }
+  }
+  return best;
 }
