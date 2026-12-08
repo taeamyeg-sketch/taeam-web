@@ -50,6 +50,16 @@ export const ORGANIZATION_LD = {
     "Taeam is a halal food delivery platform in Edmonton, Alberta. Every kitchen on Taeam is halal, verified rather than filtered.",
   areaServed: EDMONTON,
   email: "contact@taeam.ca",
+  telephone: "+1-587-414-0055",
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer support",
+    telephone: "+1-587-414-0055",
+    email: "support@taeam.ca",
+    url: `${SITE}/contact`,
+    areaServed: "CA",
+    availableLanguage: ["English"],
+  },
   sameAs: SOCIAL_PROFILES,
 };
 

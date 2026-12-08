@@ -1,15 +1,24 @@
 import Image from "next/image";
-import { InstagramLogo, EnvelopeSimple, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import Link from "next/link";
+import { InstagramLogo, EnvelopeSimple, ArrowUpRight, Phone } from "@phosphor-icons/react/dist/ssr";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Reveal } from "@/components/Reveal";
+import { HELPLINE_DISPLAY, HELPLINE_HREF } from "@/lib/contact";
 
 /**
  * Contact band. Mirrors the live taeam.ca "Get In Touch / Contact Us" section
- * (Instagram + email, no form), redressed in the new site's design system so it
+ * (phone, Instagram, email; the full page with a form is /contact), redressed in the new site's design system so it
  * sits in the alternating light/dark rhythm right before the footer. Carries
  * id="contact" for the logo-menu / footer anchor.
  */
 const CHANNELS = [
+  {
+    label: "Phone",
+    value: HELPLINE_DISPLAY,
+    href: HELPLINE_HREF,
+    external: false,
+    icon: Phone,
+  },
   {
     label: "Instagram",
     value: "@taeam.ca",
@@ -53,9 +62,9 @@ export function ContactSection() {
         </p>
       </Reveal>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-2">
-        {CHANNELS.map((c, i) => (
-          <Reveal key={c.label} delay={(i % 2) * 90}>
+      <div className="mt-10 grid gap-4 sm:grid-cols-3">
+        {CHANNELS.map((c) => (
+          <Reveal key={c.label}>
             <a
               href={c.href}
               {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -79,6 +88,16 @@ export function ContactSection() {
           </Reveal>
         ))}
       </div>
+
+      <p className="mt-6 text-sm text-ink-mute">
+        Need help with an order, or want to send us a message?{" "}
+        <Link
+          href="/contact"
+          className="font-semibold text-gold-deep underline decoration-gold-deep/40 underline-offset-2 hover:decoration-gold-deep"
+        >
+          All the ways to reach us
+        </Link>
+      </p>
     </section>
   );
 }

@@ -40,7 +40,7 @@ const HUB: HubLink[] = [
   { href: "/rewards", label: "Rewards & Plus", desc: "Points and flat delivery", icon: Coins },
   { href: "/refer", label: "Refer a friend", desc: "1,000 points each", icon: Gift },
   { href: "/about", label: "Our story", desc: "Halal made the whole point", icon: Info },
-  { href: "/#contact", label: "Contact", desc: "Instagram or email us", icon: EnvelopeSimple },
+  { href: "/contact", label: "Contact", desc: "Call, email or write to us", icon: EnvelopeSimple },
 ];
 
 // While sealed, drop the surfaces that need a live ordering account and lead

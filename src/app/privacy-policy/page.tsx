@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LegalMail, LegalSection, LegalShell } from "@/components/legal/LegalShell";
+import { LegalContactLine, LegalMail, LegalSection, LegalShell } from "@/components/legal/LegalShell";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -604,6 +604,7 @@ export default function PrivacyPolicyPage() {
         <p>
           Privacy questions, data requests, or anything else: <LegalMail />.
         </p>
+        <LegalContactLine />
         <p>
           If you think a post on Taeam, including a Taeam Feed video or photo,
           uses your work without permission, email <LegalMail /> with a link

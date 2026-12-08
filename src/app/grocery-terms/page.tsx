@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LegalMail, LegalSection, LegalShell } from "@/components/legal/LegalShell";
+import { LegalContactLine, LegalMail, LegalSection, LegalShell } from "@/components/legal/LegalShell";
 
 /**
  * Taeam Grocery Terms, the text customers accept before their first grocery
@@ -478,6 +478,7 @@ export default function GroceryTermsPage() {
           Questions about a grocery order or these terms: support in the app, or{" "}
           <LegalMail />.
         </p>
+        <LegalContactLine />
         <p>
           Taeam Technologies Inc.
           <br />

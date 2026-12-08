@@ -200,9 +200,9 @@ export function Footer() {
                   </a>
                 </li>
                 <li>
-                  <a href="mailto:contact@taeam.ca" className="inline-block py-1.5 text-cream/70 transition-colors hover:text-gold">
-                    Contact
-                  </a>
+                  <Link href="/contact" className="inline-block py-1.5 text-cream/70 transition-colors hover:text-gold">
+                    Contact us
+                  </Link>
                 </li>
               </ul>
             </div>

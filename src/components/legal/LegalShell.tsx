@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { cn } from "@/lib/cn";
+import { HELPLINE_DISPLAY, HELPLINE_HREF } from "@/lib/contact";
 
 /**
  * Shared frame for the legal pages (terms, privacy, cookies, accessibility).
@@ -141,6 +142,25 @@ export function LegalSection({
         {children}
       </div>
     </section>
+  );
+}
+
+/** The other ways in, for each page's Contact section: helpline and /contact. */
+export function LegalContactLine() {
+  const cls =
+    "font-medium text-gold-deep underline decoration-gold-deep/40 underline-offset-2 hover:decoration-gold-deep";
+  return (
+    <p>
+      You can also call{" "}
+      <a href={HELPLINE_HREF} className={cls}>
+        {HELPLINE_DISPLAY}
+      </a>{" "}
+      or send us a message on our{" "}
+      <Link href="/contact" className={cls}>
+        contact page
+      </Link>
+      .
+    </p>
   );
 }
 

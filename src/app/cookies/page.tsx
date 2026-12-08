@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CookieChoicesButton } from "@/components/CookieConsent";
-import { LegalMail, LegalSection, LegalShell } from "@/components/legal/LegalShell";
+import { LegalContactLine, LegalMail, LegalSection, LegalShell } from "@/components/legal/LegalShell";
 
 export const metadata: Metadata = {
   title: "Cookies & Storage",
@@ -182,6 +182,7 @@ export default function CookiesPage() {
           </Link>
           . Anything else: <LegalMail />.
         </p>
+        <LegalContactLine />
       </LegalSection>
     </LegalShell>
   );

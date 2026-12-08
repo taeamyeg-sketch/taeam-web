@@ -28,6 +28,7 @@ const STATIC_ROUTES = [
   "/arbaab",
   // "/reserve" is intentionally absent: invite-only, and robots.ts disallows it.
   "/help",
+  "/contact",
   "/terms",
   "/grocery-terms",
   "/privacy-policy",

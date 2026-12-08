@@ -187,10 +187,10 @@ export default function PartnersPage() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <a
-                href="tel:+15874150019"
+                href="tel:+15874140055"
                 className="rounded-full bg-gold px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-noir"
               >
-                Call 587-415-0019
+                Call (587) 414-0055
               </a>
               <a
                 href="mailto:restaurants@taeam.ca?subject=Founding%20partner%3A%20my%20restaurant"
@@ -429,10 +429,10 @@ export default function PartnersPage() {
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-5">
               <a
-                href="tel:+15874150019"
+                href="tel:+15874140055"
                 className="rounded-full bg-gold px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-noir"
               >
-                Call 587-415-0019
+                Call (587) 414-0055
               </a>
               <a
                 href="mailto:restaurants@taeam.ca?subject=Founding%20partner%3A%20my%20restaurant"

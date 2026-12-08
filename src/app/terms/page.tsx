@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LegalMail, LegalSection, LegalShell } from "@/components/legal/LegalShell";
+import { LegalContactLine, LegalMail, LegalSection, LegalShell } from "@/components/legal/LegalShell";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -298,6 +298,7 @@ export default function TermsPage() {
         <p>
           Questions about these terms, an order, or anything else: <LegalMail />.
         </p>
+        <LegalContactLine />
         <p>
           Taeam Technologies Inc.
           <br />

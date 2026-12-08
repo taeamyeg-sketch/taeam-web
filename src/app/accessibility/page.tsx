@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LegalMail, LegalSection, LegalShell } from "@/components/legal/LegalShell";
+import { LegalContactLine, LegalMail, LegalSection, LegalShell } from "@/components/legal/LegalShell";
 
 export const metadata: Metadata = {
   title: "Accessibility",
@@ -87,6 +87,7 @@ export default function AccessibilityPage() {
           you can&apos;t complete an order because of an accessibility barrier,
           say so and we&apos;ll take the order another way while we fix it.
         </p>
+        <LegalContactLine />
       </LegalSection>
     </LegalShell>
   );

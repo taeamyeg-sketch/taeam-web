@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowLeft, DeviceMobile } from '@phosphor-icons/react/dist/ssr';
 import { SEALED } from '@/lib/launch';
+import { HELPLINE_DISPLAY, HELPLINE_HREF } from '@/lib/contact';
 
 /**
  * Shared, read-only "open in app" skeleton used by every email deep-link path
@@ -49,6 +50,7 @@ export function AppFallback({
   deepLink,
   detail,
   contactEmail,
+  showContact = false,
 }: {
   brand: AppBrand;
   title: string;
@@ -59,6 +61,8 @@ export function AppFallback({
   detail?: string;
   /** Before launch, make "email us" the main button (the public has no app yet). */
   contactEmail?: string;
+  /** Show the helpline and a link to /contact under the card (the help page). */
+  showContact?: boolean;
 }) {
   const b = BRANDS[brand];
   // Before launch the apps are not in the stores, so the store buttons would
@@ -153,6 +157,20 @@ export function AppFallback({
             )}
           </div>
         </div>
+
+        {showContact && (
+          <p className="mx-auto mt-6 max-w-md text-center text-sm leading-relaxed text-ink-mute">
+            Rather talk to a person? Call{' '}
+            <a href={HELPLINE_HREF} className="font-bold text-ink underline decoration-ink/30 underline-offset-2">
+              {HELPLINE_DISPLAY}
+            </a>{' '}
+            or{' '}
+            <Link href="/contact" className="font-bold text-ink underline decoration-ink/30 underline-offset-2">
+              send us a message
+            </Link>
+            .
+          </p>
+        )}
 
         {!emailFirst && (
           <p className="mx-auto mt-8 max-w-md text-center text-xs leading-relaxed text-ink-mute">

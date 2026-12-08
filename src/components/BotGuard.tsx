@@ -59,7 +59,8 @@ function loadTurnstile(): Promise<TurnstileApi | null> {
 
 export type BotProof = { turnstileToken?: string; honeypot: string };
 
-export function useBotGuard() {
+/** `action` is the Turnstile analytics label (letters, digits, - and _ only). */
+export function useBotGuard(action: string = "waitlist") {
   const boxRef = useRef<HTMLDivElement>(null);
   const honeypotRef = useRef<HTMLInputElement>(null);
   const widgetId = useRef<string | null>(null);
@@ -81,7 +82,7 @@ export function useBotGuard() {
       widgetId.current = api.render(boxRef.current, {
         sitekey: SITE_KEY,
         appearance: "interaction-only",
-        action: "waitlist",
+        action,
         callback: (t: string) => settle(t),
         "expired-callback": () => {
           token.current = undefined;
@@ -103,6 +104,7 @@ export function useBotGuard() {
       }
       widgetId.current = null;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   /** Honeypot value plus a Turnstile token (waiting briefly if one is due). */
