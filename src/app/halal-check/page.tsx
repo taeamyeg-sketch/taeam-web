@@ -125,8 +125,8 @@ export default function HalalCheckPage() {
               </p>
               <p>
                 The lookup is free and needs no sign-in. Think a result is wrong? Email{" "}
-                <a className="link-underline text-gold-deep" href="mailto:contact@taeam.ca">
-                  contact@taeam.ca
+                <a className="link-underline text-gold-deep" href="mailto:support@taeam.ca">
+                  support@taeam.ca
                 </a>
                 .
               </p>

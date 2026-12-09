@@ -309,7 +309,7 @@ export default function ReservePage() {
         setSelectedSlotId(null);
         loadSlots();
       } else if (data.error === 'too_many_reservations' || data.error === 'rate_limited' || res.status === 429) {
-        setError('Too many tries. Please wait a while, or email contact@taeam.ca.');
+        setError('Too many tries. Please wait a while, or email support@taeam.ca.');
       } else if (data.error === 'invalid_phone') {
         setError('Please enter your full phone number, with the area code.');
       } else if (data.error === 'invalid_email') {
@@ -389,7 +389,7 @@ export default function ReservePage() {
                 {phone.trim() && (
                   <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-[#52504A]">
                     You booked with <span className="font-bold text-[#1A1A1A]">{phone.trim()}</span>. Sign up in the app with that number.
-                    If it&apos;s wrong, email contact@taeam.ca and we&apos;ll fix it.
+                    If it&apos;s wrong, email support@taeam.ca and we&apos;ll fix it.
                   </p>
                 )}
 

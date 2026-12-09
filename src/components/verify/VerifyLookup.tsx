@@ -146,8 +146,8 @@ export function VerifyLookup() {
         <p className="mt-6 text-ink-mute">
           No record matches that number. Check the digits on the certificate, or
           email{" "}
-          <a className="link-underline" href="mailto:contact@taeam.ca">
-            contact@taeam.ca
+          <a className="link-underline" href="mailto:support@taeam.ca">
+            support@taeam.ca
           </a>{" "}
           and we will confirm it by hand.
         </p>
@@ -157,8 +157,8 @@ export function VerifyLookup() {
         <p className="mt-6 text-ink-mute">
           We could not reach the register just now. Try again in a moment, or
           email{" "}
-          <a className="link-underline" href="mailto:contact@taeam.ca">
-            contact@taeam.ca
+          <a className="link-underline" href="mailto:support@taeam.ca">
+            support@taeam.ca
           </a>
           .
         </p>

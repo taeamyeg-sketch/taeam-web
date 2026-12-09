@@ -28,8 +28,8 @@ const CHANNELS = [
   },
   {
     label: "Email",
-    value: "contact@taeam.ca",
-    href: "mailto:contact@taeam.ca",
+    value: "support@taeam.ca",
+    href: "mailto:support@taeam.ca",
     external: false,
     icon: EnvelopeSimple,
   },

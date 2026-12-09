@@ -287,8 +287,8 @@ export function HalalCheckClient() {
         </h1>
         <p className="mt-4 max-w-xl text-ink-mute" role="status">
           We could not reach the lookup just now. Try again in a moment, or email{" "}
-          <a className="link-underline" href="mailto:contact@taeam.ca">
-            contact@taeam.ca
+          <a className="link-underline" href="mailto:support@taeam.ca">
+            support@taeam.ca
           </a>
           .
         </p>

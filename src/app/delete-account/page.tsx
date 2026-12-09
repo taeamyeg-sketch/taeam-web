@@ -53,8 +53,8 @@ export default function DeleteAccountPage() {
             <p>
               If you can&apos;t access the app, for example you&apos;ve lost your phone or your
               account is locked, send an email to{' '}
-              <a href="mailto:contact@taeam.ca" className="text-gold-deep hover:underline">
-                contact@taeam.ca
+              <a href="mailto:support@taeam.ca" className="text-gold-deep hover:underline">
+                support@taeam.ca
               </a>{' '}
               from the email address on your account. Include:
             </p>
@@ -140,8 +140,8 @@ export default function DeleteAccountPage() {
           <Section title="Contact">
             <p>
               Questions about deletion or anything else:{' '}
-              <a href="mailto:contact@taeam.ca" className="text-gold-deep hover:underline">
-                contact@taeam.ca
+              <a href="mailto:support@taeam.ca" className="text-gold-deep hover:underline">
+                support@taeam.ca
               </a>
               .
             </p>
