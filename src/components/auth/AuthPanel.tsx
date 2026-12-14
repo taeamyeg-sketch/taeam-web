@@ -243,7 +243,7 @@ export function AuthPanel({
 
       <p className="mt-6 flex items-center gap-2 text-xs text-ink-mute">
         <Seal className="h-3 w-3 text-gold" strokeWidth={1.8} />
-        Every kitchen on Taeam is halal. Verified, not filtered.
+        Every restaurant on Taeam is a fully halal kitchen.
       </p>
     </div>
   );

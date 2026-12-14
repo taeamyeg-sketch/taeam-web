@@ -20,13 +20,13 @@ export function LaunchZones() {
             Taeam <span className="text-gold">launch</span>
           </h2>
           <p className="mt-4 max-w-md text-lg font-semibold leading-snug text-white/85">
-            Edmonton&apos;s first 100% halal delivery platform.
+            Food delivery from fully halal kitchens only.
           </p>
 
-          {/* Deliberately short. The halal-verification argument belongs to
-              TrustGap further down, which has the citations and the per-protein
-              card to back it; making the same claim here only spends it early
-              in its weakest form. This section is about place. */}
+          {/* Deliberately short. The halal argument belongs to TrustGap further
+              down, which has the citations to back it; making the same claim
+              here only spends it early in its weakest form. This section is
+              about place. */}
           <div className="mt-8 max-w-md space-y-4 leading-relaxed text-white/70">
             <p>
               We&apos;re not trying to be everything for everyone. One thing,
@@ -43,7 +43,7 @@ export function LaunchZones() {
             </p>
           </div>
 
-          {/* One section, one action. "How we verify halal" lives in TrustGap
+          {/* One section, one action. "How halal works on Taeam" lives in TrustGap
               as a primary button — a faint duplicate of it here just trains
               people to skip the real one. */}
           <div className="mt-9">

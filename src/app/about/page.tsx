@@ -11,7 +11,7 @@ import { JoinWaitlistButton } from "@/components/JoinWaitlistButton";
 export const metadata: Metadata = {
   title: "Our story",
   description:
-    "Taeam is Edmonton's halal food delivery platform. Every kitchen verified, built by the community it serves.",
+    "Taeam is Edmonton's halal food delivery platform. Only fully halal kitchens, built by the community it serves.",
 };
 
 export default function AboutPage() {
@@ -57,12 +57,13 @@ export default function AboutPage() {
               This is for you.
             </p>
             <p>
-              The big platforms treat halal as a search filter. A checkbox
-              nobody verifies, on a menu nobody reads twice. We built Taeam so
-              the question never comes up: if a kitchen is on here, it&rsquo;s
-              halal. We check the sourcing ourselves, we publish how the meat
-              was prepared, and we put it on every restaurant page where you
-              can see it.
+              The big platforms treat halal as a search filter, a tag on a
+              menu nobody reads twice. We built Taeam so the question never
+              comes up: we only list fully halal kitchens. Every restaurant
+              promises us in writing that everything it serves is halal, and
+              we look at its supplier paperwork before it joins. If a
+              restaurant wants to share more, like how its meat is
+              slaughtered, it puts that on its page in its own name.
             </p>
             <p>
               We&rsquo;re starting where we live, in Edmonton, Alberta. Local
@@ -111,7 +112,7 @@ export default function AboutPage() {
         <Reveal>
           <div className="grid gap-8 sm:grid-cols-3">
             {[
-              { big: "100%", small: "of kitchens halal, verified not filtered" },
+              { big: "Fully halal", small: "every kitchen, with nothing non-halal on site" },
               { big: "Edmonton", small: "born, built, and delivered here" },
               { big: "2026", small: "launching city-wide" },
             ].map((stat) => (

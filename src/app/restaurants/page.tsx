@@ -7,7 +7,7 @@ import { getRestaurants } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Order halal food in Edmonton",
   description:
-    "Browse every halal kitchen on Taeam near you. Verified sourcing, transparent halal standards, delivery and pickup.",
+    "Browse every halal kitchen on Taeam near you. Every restaurant is a fully halal kitchen, with delivery and pickup.",
 };
 
 export default async function RestaurantsPage() {

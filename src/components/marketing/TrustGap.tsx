@@ -6,7 +6,9 @@ import { Reveal } from "@/components/Reveal";
 /**
  * The halal-proof band: the one dark brand island in the middle of the page.
  * The problem in real citations (the strongest content on either site), then
- * Taeam's answer. Vivid gold on warm near-black so it reads as the brand, not
+ * Taeam's answer under the 2026-12-13 model: every kitchen is fully halal by
+ * its written promise, method details are the restaurant's own and shown only
+ * if it shares them, and Taeam never verifies, grades or ranks halal. Vivid gold on warm near-black so it reads as the brand, not
  * the cream ordering surface. Carries id="standard" for the nav/footer anchor.
  */
 const STATS = [
@@ -24,16 +26,16 @@ const STATS = [
 
 const ANSWER = [
   {
-    title: "Taeam Verified",
-    copy: "Our team reviews halal sourcing documents before a kitchen earns the gold mark. Not self-reported. Checked.",
+    title: "Only fully halal kitchens",
+    copy: "Every restaurant promises us in writing that everything it serves is halal, and that no non-halal meat is prepared, stored or handled on site. We look at its supplier paperwork before it joins.",
   },
   {
-    title: "Slaughter method, disclosed",
-    copy: "Hand or machine, stunned or non-stunned, stated on every restaurant so you decide by your own standard.",
+    title: "The details, from the restaurant",
+    copy: "A restaurant can share how its meat is slaughtered, whether it is stunned, and who certifies its supplier. When it does, its page shows it in the restaurant's name.",
   },
   {
-    title: "Nothing to double-check",
-    copy: "You don't have to scan menus for pork or hidden alcohol. If it's on Taeam, it's halal.",
+    title: "Your standard, your call",
+    copy: "Muslims follow different standards, and we never rank kitchens as more or less halal. If a detail matters to you, ask the restaurant.",
   },
 ];
 
@@ -89,15 +91,14 @@ export function TrustGap() {
           <div className="mt-14 flex items-start gap-4 border-t border-noir-line pt-10">
             <Seal className="mt-1.5 h-6 w-6 shrink-0 text-gold" />
             <p className="max-w-2xl font-black uppercase tracking-tight text-2xl leading-snug sm:text-3xl">
-              Taeam shows the full breakdown, before you order. Here is what that
+              On Taeam, every kitchen is fully halal. Here is what that
               means.
             </p>
           </div>
         </Reveal>
 
-        {/* The answer, with the per-protein disclosure card living right beside
-            it — the disclosure isn't a separate feature tile anymore, it's the
-            proof of the claim. */}
+        {/* The answer, with an example of what a restaurant can choose to
+            share beside it. */}
         <div className="mt-10 grid gap-10 md:grid-cols-[1.15fr_1fr] md:items-center">
           <div className="space-y-8">
             {ANSWER.map((row, i) => (
@@ -113,8 +114,8 @@ export function TrustGap() {
           </div>
 
           <Reveal delay={140}>
-            {/* The trade the audit actually inspects, above the card that
-                states what the audit produces. Photo then proof. */}
+            {/* The trade behind the meat, above an example of the details a
+                restaurant can share. */}
             <div className="relative mb-6 aspect-[4/5] overflow-hidden rounded-2xl border border-noir-line sm:aspect-[4/3]">
               <Image
                 src="/trust-butcher.webp"
@@ -127,9 +128,8 @@ export function TrustGap() {
             </div>
             <div className="rounded-xl border border-noir-line bg-noir-soft p-6 sm:p-7">
               <div className="mb-4 flex items-center gap-2">
-                <Seal className="h-4 w-4 text-gold" />
                 <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/80">
-                  Taeam Verified
+                  Shared by the restaurant
                 </span>
               </div>
               <div className="space-y-2">
@@ -150,8 +150,8 @@ export function TrustGap() {
                 ))}
               </div>
               <p className="mt-4 text-xs leading-relaxed text-white/40">
-                What the breakdown looks like: stated per protein, on every
-                kitchen, before you order.
+                An example. A restaurant shows these details only if it chooses
+                to, and always in its own name.
               </p>
             </div>
           </Reveal>
@@ -163,11 +163,11 @@ export function TrustGap() {
               href="/how-we-verify"
               className="rounded-full bg-gold px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-noir"
             >
-              How we verify halal
+              How halal works on Taeam
             </Link>
             <span className="text-sm text-white/50">
-              The audit behind the mark: supplier checks, the slaughter method
-              pinned down, and the lines we refuse to cross.
+              What every kitchen promises, what restaurants choose to share,
+              and what we never claim.
             </span>
           </div>
         </Reveal>

@@ -4,7 +4,7 @@ import { Star, Timer, Moped } from "@phosphor-icons/react/dist/ssr";
 import { openStatus } from "@/lib/hours";
 import { etaLabel, money } from "@/lib/format";
 import type { Restaurant } from "@/lib/types";
-import { VerifiedBadge } from "./VerifiedBadge";
+import { MethodPill } from "./HalalMethod";
 import { cn } from "@/lib/cn";
 
 /**
@@ -62,7 +62,7 @@ export function RestaurantCard({
             <h3 className="break-words font-black uppercase tracking-tight text-2xl text-ink md:text-3xl">
               {restaurant.name}
             </h3>
-            <VerifiedBadge status={restaurant.verification_status} />
+            <MethodPill restaurant={restaurant} />
           </div>
 
           {restaurant.description && (

@@ -13,7 +13,7 @@ export default function TermsPage() {
     <LegalShell
       current="/terms"
       title="Terms of Service"
-      updated="November 1, 2026"
+      updated="December 13, 2026"
       intro={
         <>
           These are the rules of using Taeam, written to be read. When you create
@@ -130,19 +130,25 @@ export default function TermsPage() {
 
       <LegalSection id="halal" title="7. The halal standard">
         <p>
-          Every restaurant on Taeam goes through halal verification before it
-          can open on the platform: we review sourcing and certification
-          documents and record how each protein is slaughtered. What we learn is
-          disclosed on the restaurant&apos;s page (hand or machine, stunned or
-          non-stunned) so you can decide by your own standard.
+          Taeam lists only fully halal kitchens. Every restaurant promises
+          Taeam in writing, in its partner agreement, that everything it serves
+          is halal and that no non-halal meat is prepared, stored or handled on
+          its premises. Before a restaurant joins, we look at its supplier
+          paperwork. That look is not a certification and not a religious
+          ruling, and Taeam does not verify, certify or grade any
+          restaurant&apos;s halal status.
         </p>
         <p>
-          That disclosure is based on the documents and declarations restaurants
-          provide plus our own review. Standards among Muslims differ, and we
-          don&apos;t rule on which standard is correct. We disclose, you
-          decide. If a restaurant misrepresents its sourcing to us, that&apos;s a
-          breach of their agreement with Taeam: report it to <LegalMail /> and
-          we will investigate, and delist where warranted.
+          A restaurant may choose to share more on its page, such as how its
+          meat is slaughtered (hand or machine), whether it is stunned, or who
+          certifies its supplier. Those details are the restaurant&apos;s own,
+          and they are shown as shared by the restaurant. If a restaurant does
+          not share a detail, nothing is shown. Standards among Muslims differ,
+          and we don&apos;t rule on which standard is correct: if a detail
+          matters to you, ask the restaurant. If a restaurant breaks its halal
+          promise, that&apos;s a breach of its agreement with Taeam: report it
+          to <LegalMail /> and we will look into it, and delist where
+          warranted.
         </p>
       </LegalSection>
 
@@ -245,8 +251,7 @@ export default function TermsPage() {
           is&quot;. We can&apos;t promise it will never go down or that every
           restaurant listing is free of errors. Food preparation is the
           restaurant&apos;s responsibility; delivery conduct is the
-          driver&apos;s; the platform, payment and the verification process are
-          ours.
+          driver&apos;s; the platform and payment are ours.
         </p>
         <p>
           To the extent the law allows, Taeam&apos;s total liability for any

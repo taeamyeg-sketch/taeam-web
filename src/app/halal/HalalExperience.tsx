@@ -132,7 +132,7 @@ export default function HalalExperience() {
         </Pull>
         <p>For a Muslim this carries real weight. One imam told CBC that being fed machine-cut meat presented as hand-slaughtered is a serious violation of trust, and that it touches a person&apos;s relationship with God. That feeling follows you to every meal out.</p>
         <Aside>
-          Instead of trusting a window sign, Taeam shows each restaurant&apos;s real halal details: zabihah or not, hand or machine, stunned or not. It opens as a breakdown on the listing, with a verification tier so you know how it was confirmed. You see it before you order.
+          On Taeam you are not trusting a window sign. Every restaurant promises us in writing that everything it serves is halal, and we look at its supplier paperwork before it joins. If a restaurant chooses to share how its meat is slaughtered or stunned, you see it on its page, in its name, before you order.
         </Aside>
       </Chapter>
 
@@ -144,7 +144,7 @@ export default function HalalExperience() {
         </Pull>
         <p>When two respected bodies cannot agree on whether your chicken is halal, the burden lands on you. You end up doing detective work before dinner, and the label on its own stops being enough to set your heart at ease.</p>
         <Aside>
-          Taeam does not ask you to decode competing logos. It shows the facts underneath: zabihah or not, hand or machine, stunned or not. You decide by your own standard.
+          Taeam does not ask you to decode competing logos, and it does not pick a side. Where a restaurant shares the details underneath, like hand or machine and stunned or not, you see them and decide by your own standard. If a detail matters to you, ask the restaurant.
         </Aside>
       </Chapter>
 
@@ -162,7 +162,7 @@ export default function HalalExperience() {
         </Reveal>
         <p>Fraud turns an act of worship into a gamble. You can read the label, look for the certification, do everything right, and still be deceived through no fault of your own.</p>
         <Aside>
-          Taeam traces halal status back toward the source, the supplier and its certifier, instead of a sticker that can be faked. Every listing carries a verification tier, which removes one of the places fraud likes to hide.
+          Before a kitchen joins Taeam, we look at its supplier paperwork, not just the sticker on the door. That is how we decide who we list. It is not a certification, and the last word on any detail belongs to the restaurant and its certifier.
         </Aside>
       </Chapter>
 
@@ -194,7 +194,7 @@ export default function HalalExperience() {
               </Pull>
               <p>Partly halal quietly moves all the risk onto you, asking you to question staff about every item. Most people will not, so they either avoid the place or eat with a knot in their stomach.</p>
               <Aside>
-                Taeam shows the full breakdown, every protein and every method, so &ldquo;only the chicken is halal&rdquo; has nowhere to hide behind a vague label.
+                Taeam does not list partly halal restaurants. Every kitchen promises that everything it serves is halal and that no non-halal meat is prepared, stored or handled on site, so &ldquo;only the chicken is halal&rdquo; has no place here.
               </Aside>
             </div>
           </div>
@@ -212,15 +212,15 @@ export default function HalalExperience() {
       <Chapter num="05" kicker="Access" title={<>Halal food deserts outside the metros</>}>
         <p>In big cities you have plenty of choice. Drive an hour out and the picture changes quickly. Outside the major centres, families often travel long distances to reach halal food they trust.<Cite n={6} /> Access should not depend on your postal code.</p>
         <Aside>
-          Today Taeam runs in Edmonton, where it directly improves verified access in its home market. Closing the rural and small-town gap across the country is honest future work as we grow. We will not pretend it is solved everywhere yet.
+          Today Taeam runs in Edmonton, where it directly improves access to fully halal kitchens in its home market. Closing the rural and small-town gap across the country is honest future work as we grow. We will not pretend it is solved everywhere yet.
         </Aside>
       </Chapter>
 
       {/* ── CHAPTER 6 ── */}
       <Chapter num="06" kicker="Delivery apps" title={<>Convenience without trust</>}>
-        <p>The big delivery apps treat halal as a search tag you can apply yourself, not a fact that anyone verified. When an order goes wrong, support can feel like a wall. Halal shoppers moved online faster than most: 72 percent shop online, against 53 percent of the general public.<Cite n={7} /> They got the convenience. The trust did not follow.</p>
+        <p>The big delivery apps treat halal as a search tag you can apply yourself, not a promise anyone has to keep. When an order goes wrong, support can feel like a wall. Halal shoppers moved online faster than most: 72 percent shop online, against 53 percent of the general public.<Cite n={7} /> They got the convenience. The trust did not follow.</p>
         <Aside>
-          Taeam pairs verified halal listings with real human support and an honest refund process, built deliberately as the opposite of a faceless app.
+          On Taeam, being fully halal is a written promise every restaurant makes to us. We pair it with real human support and an honest refund process, built deliberately as the opposite of a faceless app.
         </Aside>
       </Chapter>
 
@@ -280,7 +280,7 @@ export default function HalalExperience() {
             We built Taeam to <span className="text-gold">end the guessing.</span>
           </h2>
           <p className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-white/55">
-            Know exactly what you are eating, every protein and every method, before you order.
+            Only fully halal kitchens, plus the details each restaurant chooses to share, before you order.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-5">
             <Link href="/" className="inline-flex items-center gap-2 rounded-xl bg-gold px-7 py-4 text-sm font-black uppercase tracking-wide text-ink transition-colors hover:bg-cream">

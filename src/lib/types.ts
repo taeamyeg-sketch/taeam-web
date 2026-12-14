@@ -32,10 +32,10 @@ export interface Restaurant {
   is_open: boolean;
   accepting_orders: boolean;
   supports_pickup: boolean | null;
-  halal_trust_score: number | null;
+  // The restaurant's own published details: 'unknown' unless it chose to
+  // publish them. Review status and trust scores are not read in public.
   slaughter_type: string | null;
   stunning_method: string | null;
-  verification_status: string | null;
   is_test: boolean | null;
   latitude: number | null;
   longitude: number | null;

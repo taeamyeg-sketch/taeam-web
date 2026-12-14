@@ -14,7 +14,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Seal } from "@/components/Pattern";
 import { MenuBrowser } from "@/components/menu/MenuBrowser";
-import { VerifiedBadge, slaughterLabel } from "@/components/VerifiedBadge";
+import { publishedHalalDetails } from "@/components/HalalMethod";
 import { getMenu, getRestaurant } from "@/lib/data";
 import { jsonLdScript } from "@/lib/json-ld";
 import { openStatus } from "@/lib/hours";
@@ -59,7 +59,7 @@ export default async function RestaurantPage({ params }: Params) {
   const status = openStatus(restaurant);
   const eta = etaLabel(restaurant.delivery_time_min, restaurant.delivery_time_max);
   const hasReviews = (restaurant.total_reviews ?? 0) > 0;
-  const halal = slaughterLabel(restaurant);
+  const halal = publishedHalalDetails(restaurant);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -124,7 +124,6 @@ export default async function RestaurantPage({ params }: Params) {
               <h1 className="break-words font-black uppercase tracking-tight text-2xl text-ink sm:text-4xl">
                 {restaurant.name}
               </h1>
-              <VerifiedBadge status={restaurant.verification_status} />
             </div>
 
             {restaurant.description && (
@@ -186,12 +185,18 @@ export default async function RestaurantPage({ params }: Params) {
               </span>
             </div>
 
-            {(halal || restaurant.address) && (
-              <div className="mt-5 flex flex-col gap-2 border-t border-cream-line pt-4 text-sm text-ink-mute sm:flex-row sm:items-center sm:gap-6">
+            {/* Halal: the kitchen's written promise is the one thing Taeam
+                states. Method and stunning appear only if the restaurant
+                published them, always credited to the restaurant. */}
+            <div className="mt-5 border-t border-cream-line pt-4 text-sm text-ink-mute">
+              <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+                <span className="inline-flex items-center gap-2 font-semibold text-ink-soft">
+                  <Seal className="h-4 w-4 text-gold-deep" strokeWidth={1.6} />
+                  Fully halal kitchen
+                </span>
                 {halal && (
-                  <span className="inline-flex items-center gap-2">
-                    <Seal className="h-4 w-4 text-gold-deep" strokeWidth={1.6} />
-                    {halal}
+                  <span>
+                    {halal} · Shared by {restaurant.name}
                   </span>
                 )}
                 {restaurant.address && (
@@ -201,7 +206,16 @@ export default async function RestaurantPage({ params }: Params) {
                   </span>
                 )}
               </div>
-            )}
+              <p className="mt-2 max-w-2xl text-xs leading-relaxed">
+                {restaurant.name} has promised Taeam in writing that everything it
+                serves is halal, and that no non-halal meat is prepared, stored or
+                handled in its kitchen. Muslims follow different standards, so if
+                a detail matters to you, ask the restaurant.{" "}
+                <Link className="link-underline text-gold-deep" href="/how-we-verify">
+                  How halal works on Taeam
+                </Link>
+              </p>
+            </div>
           </div>
 
           {/* Menu */}

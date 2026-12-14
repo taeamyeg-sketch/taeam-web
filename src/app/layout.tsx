@@ -39,11 +39,11 @@ export const metadata: Metadata = {
   // what and where, because "Taeam" alone reads like a typo of "team" and a
   // search engine needs the rest of the line to know it is a brand.
   title: {
-    default: "Taeam | Verified Halal Food Delivery in Edmonton",
+    default: "Taeam | Halal Food Delivery in Edmonton",
     template: "%s · Taeam",
   },
   description:
-    "Taeam is Edmonton's halal food delivery app. Every kitchen on Taeam is halal, verified not filtered, and delivered to your door. Join the waitlist for launch.",
+    "Taeam is Edmonton's halal food delivery app. Every restaurant on Taeam is a fully halal kitchen, delivered to your door. Join the waitlist for launch.",
   // Name under the icon when someone adds the site to an iPhone home screen.
   appleWebApp: { title: "Taeam" },
   // No og:title / og:description here on purpose. Next does not merge a

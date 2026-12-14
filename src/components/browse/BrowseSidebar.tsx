@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle, Faders, ForkKnife } from "@phosphor-icons/react";
+import { Faders, ForkKnife } from "@phosphor-icons/react";
 import { QUICK_FILTERS } from "@/lib/collections";
 import { EMPTY_HALAL_FILTER } from "@/lib/halal-filter";
 import type { Category } from "./CategoryRail";
@@ -10,8 +10,7 @@ import { cn } from "@/lib/cn";
 /**
  * Desktop-only (xl+) browse sidebar. The site is a laptop-first surface, so on
  * a wide screen the left rail carries what phones keep behind chips and a
- * sheet: the cuisine list, quick filters, and the verified toggle — all
- * applying instantly. The slaughter/stunning detail stays in the full Filters
+ * sheet: the cuisine list and quick filters, both applying instantly. The slaughter/stunning detail stays in the full Filters
  * sheet ("All filters"). Below xl this renders nothing and the horizontal
  * CategoryRail + sheet take over, unchanged.
  */
@@ -38,12 +37,6 @@ export function BrowseSidebar({
       quick: filters.quick.includes(key)
         ? filters.quick.filter((k) => k !== key)
         : [...filters.quick, key],
-    });
-
-  const toggleVerified = () =>
-    onFilters({
-      ...filters,
-      halal: { ...filters.halal, verifiedOnly: !filters.halal.verifiedOnly },
     });
 
   return (
@@ -97,33 +90,6 @@ export function BrowseSidebar({
             );
           })}
         </div>
-
-        <button
-          onClick={toggleVerified}
-          aria-pressed={filters.halal.verifiedOnly}
-          className={cn(
-            "mt-4 flex w-full items-center gap-2.5 rounded-2xl border px-3.5 py-3 text-left transition-colors",
-            filters.halal.verifiedOnly
-              ? "border-ink bg-white"
-              : "border-cream-line bg-cream-deep hover:border-gold/40",
-          )}
-        >
-          <CheckCircle
-            weight={filters.halal.verifiedOnly ? "fill" : "regular"}
-            className={cn(
-              "h-5 w-5 shrink-0",
-              filters.halal.verifiedOnly ? "text-green" : "text-ink-mute",
-            )}
-          />
-          <span className="min-w-0 flex-1">
-            <span className="block text-[13px] font-semibold text-ink">
-              Taeam Verified only
-            </span>
-            <span className="block text-[11px] leading-tight text-ink-mute">
-              Sourcing reviewed by us
-            </span>
-          </span>
-        </button>
 
         <button
           onClick={onOpenAll}

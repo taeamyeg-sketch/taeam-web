@@ -65,7 +65,7 @@ export function BrowseHome({ restaurants }: { restaurants: Restaurant[] }) {
   const lensActive = category !== "all" || anyFilter || searching;
   const pickupView = mode === "pickup";
 
-  const { grid, popular, verified, worthDrive, mapKitchens } = useMemo(() => {
+  const { grid, popular, worthDrive, mapKitchens } = useMemo(() => {
     const pickup = mode === "pickup";
 
     let base = applyHalalFilter(live, filters.halal);
@@ -108,9 +108,6 @@ export function BrowseHome({ restaurants }: { restaurants: Restaurant[] }) {
     const railsOn = category === "all" && !anyFilter && !pickup && !q;
     const popularItems =
       railsOn && near.length >= RAIL_MIN ? [...near].sort(byPopularity).slice(0, 12) : [];
-    const verifiedItems = railsOn
-      ? near.filter((w) => w.restaurant.verification_status === "taeam_verified")
-      : [];
     const worthDriveItems =
       railsOn && loc
         ? annotated
@@ -139,7 +136,6 @@ export function BrowseHome({ restaurants }: { restaurants: Restaurant[] }) {
     return {
       grid: gridItems,
       popular: popularItems,
-      verified: verifiedItems.length >= RAIL_MIN ? verifiedItems.slice(0, 12) : [],
       worthDrive: worthDriveItems.length >= 2 ? worthDriveItems : [],
       mapKitchens: mapItems,
     };
@@ -205,9 +201,8 @@ export function BrowseHome({ restaurants }: { restaurants: Restaurant[] }) {
       {!pickupView && popular.length > 0 && (
         <RestaurantRail eyebrow="Trending" title="Popular near you" items={popular} />
       )}
-      {!pickupView && verified.length > 0 && (
-        <RestaurantRail eyebrow="Taeam Verified" title="Verified halal kitchens" items={verified} />
-      )}
+      {/* No "Taeam Verified" rail (2026-12-13): every kitchen here is fully
+          halal, and Taeam does not rank kitchens as more or less halal. */}
       {!pickupView && worthDrive.length > 0 && (
         <RestaurantRail eyebrow="Pickup" title="Worth the drive" items={worthDrive} pickup />
       )}

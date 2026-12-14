@@ -84,9 +84,9 @@ export default function HalalCheckPage() {
             </p>
             <p>
               Taeam is not a halal certifier. An assessed result means we checked the ingredients
-              against our standard; it is not a certificate. More on how Taeam checks restaurants:{" "}
+              against our standard; it is not a certificate. Restaurants work differently:{" "}
               <Link className="link-underline text-gold-deep" href="/how-we-verify">
-                how we verify
+                how halal works on Taeam
               </Link>
               .
             </p>

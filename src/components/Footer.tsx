@@ -88,8 +88,8 @@ export function Footer() {
               <span className="text-2xl font-black uppercase tracking-tight">Taeam</span>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-cream/60">
-              Halal food, delivered. Every kitchen on Taeam is halal. Verified,
-              not filtered.
+              Halal food, delivered. Every restaurant on Taeam is a fully halal
+              kitchen.
             </p>
 
             <div className="mt-7">
@@ -134,7 +134,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link href="/how-we-verify" className="inline-block py-1.5 text-cream/70 transition-colors hover:text-gold">
-                    How we verify
+                    How halal works
                   </Link>
                 </li>
                 <li>

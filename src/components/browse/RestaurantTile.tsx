@@ -4,14 +4,13 @@ import { Star, Timer, Moped, MapPin } from "@phosphor-icons/react/dist/ssr";
 import { openStatus } from "@/lib/hours";
 import { etaLabel, money } from "@/lib/format";
 import { distanceLabel } from "@/lib/geo";
-import { verificationLabel } from "@/components/VerifiedBadge";
-import { Seal } from "@/components/Pattern";
+import { methodPillLabel } from "@/components/HalalMethod";
 import type { Restaurant } from "@/lib/types";
 import { cn } from "@/lib/cn";
 
 /**
- * Compact browse tile: the DoorDash-density card in the Taeam skin. Image with
- * a trust badge, bold uppercase name, and a tight rating/eta/fee/distance row.
+ * Compact browse tile: the dense delivery card in the Taeam skin. Image with
+ * the restaurant's published slaughter method (if any), bold uppercase name, and a tight rating/eta/fee/distance row.
  * Shared by the horizontal rails and the main grid so the whole surface reads
  * as one system. `distanceKm` is the road distance from the chosen address
  * (already road-factored); `pickup` swaps the delivery-fee line for distance.
@@ -30,8 +29,7 @@ export function RestaurantTile({
   const status = openStatus(restaurant);
   const eta = etaLabel(restaurant.delivery_time_min, restaurant.delivery_time_max);
   const hasReviews = (restaurant.total_reviews ?? 0) > 0;
-  const verified = restaurant.verification_status === "taeam_verified";
-  const trust = verificationLabel(restaurant.verification_status);
+  const method = methodPillLabel(restaurant);
 
   return (
     <Link
@@ -56,20 +54,14 @@ export function RestaurantTile({
           </div>
         )}
 
-        {/* Trust badge — the thing the big platforms can't show. Same treatment
-            as <VerifiedBadge> (Seal icon, gap, weight); only the background
-            opacity differs so it stays legible over the photo. */}
-        {trust && (
+        {/* The restaurant's own published method, same quiet pill for every
+            method so none reads as more halal. Unpublished: no pill. */}
+        {method && (
           <span
-            className={cn(
-              "absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold",
-              verified
-                ? "bg-gold text-ink"
-                : "bg-cream text-ink-mute",
-            )}
+            title={`Shared by ${restaurant.name}`}
+            className="absolute left-2.5 top-2.5 inline-flex items-center rounded-full bg-cream px-2.5 py-1 text-[11px] font-semibold text-ink-mute"
           >
-            <Seal className="h-3 w-3" strokeWidth={1.8} />
-            {verified ? "Verified" : "Halal"}
+            {method}
           </span>
         )}
 

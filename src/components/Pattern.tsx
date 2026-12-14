@@ -1,16 +1,15 @@
 import { cn } from "@/lib/cn";
 
 /**
- * The verification mark: a check inside a ring.
+ * The affirmation mark: a check inside a ring.
  *
- * This replaces the old khatam (eight-pointed star), which was doing two
- * unrelated jobs at once — standing in for "Taeam Verified" and acting as a
- * decorative flourish — and was not legible as either. An abstract star never
- * told anyone a kitchen had been checked; a check does, and it survives being
- * shrunk to the 12px badge size.
+ * This replaced the old khatam (eight-pointed star), which was not legible as
+ * anything at badge size.
  *
- * Use it ONLY where something has actually been verified or affirmed. For
- * decoration, use <Rule>.
+ * Use it only beside something that has actually been affirmed, such as a
+ * kitchen's written promise that it is fully halal. Never use it as a
+ * per-restaurant "verified" badge, tier or seal: since 2026-12-13 Taeam does
+ * not verify, certify or grade halal in public. For decoration, use <Rule>.
  */
 export function Seal({
   className,

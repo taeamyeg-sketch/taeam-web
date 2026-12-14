@@ -47,7 +47,7 @@ export const ORGANIZATION_LD = {
   image: `${SITE}/og.jpg`,
   slogan: "Taste the trust",
   description:
-    "Taeam is a halal food delivery platform in Edmonton, Alberta. Every kitchen on Taeam is halal, verified rather than filtered.",
+    "Taeam is a halal food delivery platform in Edmonton, Alberta. Every restaurant on Taeam is a fully halal kitchen.",
   areaServed: EDMONTON,
   email: "support@taeam.ca",
   telephone: "+1-587-414-0055",

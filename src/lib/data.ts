@@ -2,7 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import type { MenuItem, Restaurant } from "./types";
 
 const RESTAURANT_COLS =
-  "id,name,category,categories,description,address,hours,average_rating,total_reviews,image_url,image_urls,hero_video_url,delivery_fee,delivery_time_min,delivery_time_max,is_open,accepting_orders,supports_pickup,halal_trust_score,slaughter_type,stunning_method,verification_status,is_test,latitude,longitude";
+  "id,name,category,categories,description,address,hours,average_rating,total_reviews,image_url,image_urls,hero_video_url,delivery_fee,delivery_time_min,delivery_time_max,is_open,accepting_orders,supports_pickup,slaughter_type,stunning_method,is_test,latitude,longitude";
 
 /**
  * Server-side reads use plain fetch through supabase-js with short revalidation

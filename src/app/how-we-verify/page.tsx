@@ -6,18 +6,17 @@ import { Header } from "@/components/Header";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Reveal } from "@/components/Reveal";
 import { TransitionLink } from "@/components/transition/PageTransition";
-import { Seal } from "@/components/Pattern";
 import { SEALED, orderHref } from "@/lib/launch";
 import { JoinWaitlistButton } from "@/components/JoinWaitlistButton";
 
 export const metadata: Metadata = {
-  title: "How we verify halal",
+  title: "How halal works on Taeam",
   description:
-    "Every restaurant on Taeam signs that its kitchen is halal only. Here is the paperwork we check behind that promise, and the label that tells you how far the check went.",
+    "Every restaurant on Taeam is a fully halal kitchen and promises it in writing. Slaughter method and stunning are the restaurant's own details, shown only when it shares them. Taeam does not certify or rule on halal.",
   openGraph: {
-    title: "How we verify halal · Taeam",
+    title: "How halal works on Taeam",
     description:
-      "The signed attestation, the supplier certificate, the invoice that matches it, and the label that tells you which of these a kitchen has.",
+      "What every kitchen promises, what a restaurant can choose to share, and what Taeam never claims.",
     type: "article",
     url: "https://taeam.ca/how-we-verify",
     images: [
@@ -25,37 +24,39 @@ export const metadata: Metadata = {
         url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Taeam, how we verify halal",
+        alt: "Taeam, how halal works",
       },
     ],
   },
 };
 
-// Keep this in step with what the app actually shows: the three labels below
-// are the halal_status_* strings in taeam_app (taeam_verified, certified,
-// owner_declaration). Taeam reviews documents; it is not a certifier and does
-// not inspect kitchens, so nothing on this page may say "audit" or "inspect"
-// about Taeam's own check (launch test plan B6 #43, MANUAL_TASKS item 10).
+// The URL stays /how-we-verify so printed links and search results keep
+// working; the page itself follows the 2026-12-13 model, in step with the app:
+// - Taeam lists only fully halal kitchens. The written promise in the partner
+//   agreement (clause 4.8) is the one thing Taeam states about a restaurant.
+// - Method, stunning and certifier are the restaurant's own details, shown
+//   only if it publishes them, credited to it. Unpublished shows nothing.
+// - Taeam does not verify, certify, grade or rule on halal in public: no
+//   tiers, badges or seals, and no promise about any one restaurant. Taeam
+//   does look at supplier paperwork privately before a kitchen joins, and may
+//   say so, but never as a certification. Nothing here may say "audit" or
+//   "inspect" about Taeam's own look (launch test plan B6 #43).
 const STEPS = [
   {
-    title: "Halal only, in writing",
-    copy: "Every restaurant signs a halal attestation with its partner agreement: every item it sells on Taeam is halal, and no non-halal meat or poultry is prepared, stored or handled in its kitchen. A restaurant that cannot sign it is not eligible.",
+    title: "The halal promise, in writing",
+    copy: "Every restaurant signs our partner agreement, which says everything it serves on Taeam is halal, and no non-halal meat or poultry is prepared, stored or handled on its premises. A restaurant that cannot promise that does not join.",
   },
   {
-    title: "The supplier file",
-    copy: "The restaurant names each meat supplier and gives us a copy of that supplier's halal certificate and a recent invoice from it.",
+    title: "We look at the paperwork first",
+    copy: "Before a restaurant joins, it shows us its meat suppliers and their halal paperwork, and we look through it privately. That is how we decide who we list. It is not a certification, a religious ruling or an inspection.",
   },
   {
-    title: "We read the paperwork",
-    copy: "We check which body issued the certificate and when it expires, and we match it against the invoice, so the certificate belongs to the meat the kitchen actually buys.",
+    title: "The restaurant decides what to share",
+    copy: "A restaurant can choose to show how its meat is slaughtered, whether it is stunned, and who certifies its supplier. If it shares a detail, its page shows it as shared by the restaurant. If it does not, nothing is shown.",
   },
   {
-    title: "We record the method",
-    copy: "Hand or machine. Stunned or not stunned. We write down what the certificate and the supplier state for each protein. Where they do not say, we write \"not stated\" rather than guess.",
-  },
-  {
-    title: "A label that says how far we got",
-    copy: "Every restaurant page in the app shows where its check stands. Until we finish reading the paperwork it says Under review; after that it carries one of three labels, with what it means. Taeam Verified: we read the certificate, matched the invoice and hold the signed attestation. Third-party certified: a halal certifier audits this supply chain and its certificate is on file with us. Owner's word: the restaurant declared it and we have not checked the paperwork yet.",
+    title: "You decide by your own standard",
+    copy: "Muslims follow different standards. We show you what a restaurant has shared and leave the decision with you. If a detail matters to you, ask the restaurant.",
   },
 ];
 
@@ -65,12 +66,12 @@ const HARD_LINES = [
     copy: "Every item a restaurant sells on Taeam has to be halal. We do not list halal sections, halal corners, or halal on request.",
   },
   {
-    title: "No non-halal meat in the kitchen",
-    copy: "The restaurant signs that no non-halal meat or poultry is prepared, stored or handled on its premises, and tells us if it shares equipment with another business that does.",
+    title: "No non-halal meat on site",
+    copy: "The restaurant promises that no non-halal meat or poultry is prepared, stored or handled on its premises, and tells us if it shares equipment with another business that does.",
   },
   {
-    title: "No paperwork, no gold mark",
-    copy: "A kitchen that has not given us a current supplier certificate and a matching invoice does not get the Taeam Verified mark. Its page says Owner's word until it does.",
+    title: "No verdicts from us",
+    copy: "We do not certify or grade any restaurant, and we never call one kitchen more halal than another. If you think a restaurant has broken its promise, tell us and we will look into it.",
   },
 ];
 
@@ -83,17 +84,15 @@ export default function HowWeVerifyPage() {
       <section className="relative overflow-hidden bg-noir pb-20 pt-32 text-white sm:pb-24 sm:pt-40">
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
           <div>
-            <Eyebrow tone="bright">Taeam Verified</Eyebrow>
+            <Eyebrow tone="bright">How halal works</Eyebrow>
             <h1 className="mt-4 max-w-3xl text-4xl font-black uppercase leading-none tracking-tight sm:text-6xl">
-              Signed, checked, <span className="text-gold">labelled.</span>
+              Halal kitchens only. <span className="text-gold">Your standard.</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/70">
-              We do not take a label&apos;s word for it, and we do not expect
-              you to take ours. Every restaurant on Taeam signs that its
-              kitchen is halal only. Then we check the paperwork behind that
-              promise, and every restaurant page tells you exactly how far the
-              check went. We are not a halal certifier and we do not inspect
-              kitchens. Here is what we do instead.
+              Taeam only lists fully halal kitchens, and every restaurant
+              promises that in writing before it joins. We are not a halal
+              certifier. We do not rule on halal, and we do not grade
+              kitchens. Here is how it works.
             </p>
           </div>
         </div>
@@ -102,7 +101,7 @@ export default function HowWeVerifyPage() {
       {/* ── Light: the check, step by step ── */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
         <Reveal>
-          <Eyebrow>The check</Eyebrow>
+          <Eyebrow>Joining Taeam</Eyebrow>
           <h2 className="mt-3 text-3xl font-black uppercase leading-tight tracking-tight text-ink sm:text-4xl">
             Step by step.
           </h2>
@@ -145,7 +144,7 @@ export default function HowWeVerifyPage() {
       <section className="bg-cream-deep py-20 sm:py-28">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
           <Reveal>
-            <Eyebrow>The method, disclosed</Eyebrow>
+            <Eyebrow>No ranking</Eyebrow>
             <h2 className="mt-3 text-3xl font-black uppercase leading-tight tracking-tight text-ink sm:text-4xl">
               Your standard, not ours.
             </h2>
@@ -157,17 +156,16 @@ export default function HowWeVerifyPage() {
                 make.
               </p>
               <p>
-                Our job is the facts. We record whether the meat is hand or
-                machine slaughtered, stunned or not stunned, as the supplier
-                and its certifier state it, and we show it next to the
-                restaurant. You read the method and decide by your own
-                standard.
+                So we never rank kitchens as more or less halal, and we never
+                put a badge, a tier or a seal on a restaurant. When a
+                restaurant shares its method, it appears in the
+                restaurant&apos;s name, and every method looks the same.
               </p>
             </div>
           </Reveal>
           <Reveal delay={120}>
-            {/* What a supplier check actually looks like: boxes on a prep
-                table at the back door, before the paperwork gets read. */}
+            {/* Where the meat comes in: boxes on a prep table at the back
+                door. */}
             <div className="relative mb-6 aspect-[3/2] overflow-hidden rounded-2xl border border-cream-line">
               <Image
                 src="/verify-supplier.webp"
@@ -179,9 +177,8 @@ export default function HowWeVerifyPage() {
             </div>
             <div className="rounded-xl bg-noir p-6 text-white sm:p-7">
               <div className="mb-4 flex items-center gap-2">
-                <Seal className="h-4 w-4 text-gold" />
                 <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/80">
-                  Taeam Verified
+                  Shared by the restaurant
                 </span>
               </div>
               <div className="space-y-2">
@@ -202,8 +199,8 @@ export default function HowWeVerifyPage() {
                 ))}
               </div>
               <p className="mt-4 text-xs leading-relaxed text-white/40">
-                An example breakdown. The method is stated, never ranked,
-                and the choice stays yours.
+                An example. A restaurant shows these details only if it
+                chooses to. No method is ranked, and the choice stays yours.
               </p>
             </div>
           </Reveal>
@@ -216,19 +213,18 @@ export default function HowWeVerifyPage() {
           <Reveal>
             <Eyebrow tone="bright">Supplier privacy</Eyebrow>
             <h2 className="mt-3 max-w-2xl text-3xl font-black uppercase leading-tight tracking-tight sm:text-4xl">
-              What we can&apos;t always show you.
+              What stays between the restaurant and us.
             </h2>
             <div className="mt-4 max-w-xl space-y-4 leading-relaxed text-white/70">
               <p>
-                A restaurant&apos;s supplier, and what it pays them, is its
-                business. Our agreement with every restaurant says we keep the
-                supplier private, so we never publish it in the app or share
-                it with another restaurant.
+                A restaurant&apos;s suppliers, and what it pays them, are its
+                business. Our agreement with every restaurant says we keep its
+                suppliers private, so we never publish them in the app or
+                share them with another restaurant.
               </p>
               <p className="font-semibold text-white">
-                What never changes: the paperwork behind the label is the same
-                for every kitchen. You see the result of the check, not the
-                invoices.
+                What never changes: every kitchen makes the same halal promise,
+                whatever it chooses to share.
               </p>
             </div>
           </Reveal>
@@ -237,21 +233,16 @@ export default function HowWeVerifyPage() {
             {[
               {
                 title: "What you see",
-                copy: "The halal label, the certifying body, the slaughter method, and the date we checked it.",
+                copy: "That the kitchen is fully halal, plus any details the restaurant chooses to share, such as slaughter method, stunning or certifier.",
               },
               {
                 title: "What stays private",
-                copy: "The supplier's name, the invoices, and the prices. They stay between the restaurant and us.",
+                copy: "The supplier's name, the paperwork, the invoices and the prices. They stay between the restaurant and us.",
               },
             ].map((card, i) => (
               <Reveal key={card.title} delay={i * 90}>
                 <div className="h-full rounded-xl border border-noir-line bg-noir-soft p-8">
-                  <div className="flex items-center gap-2">
-                    <Seal className="h-5 w-5 text-gold" />
-                    <h3 className="font-semibold text-gold">
-                      {card.title}
-                    </h3>
-                  </div>
+                  <h3 className="font-semibold text-gold">{card.title}</h3>
                   <p className="mt-3 leading-relaxed text-white/70">
                     {card.copy}
                   </p>
@@ -283,8 +274,8 @@ export default function HowWeVerifyPage() {
                 Our hard lines.
               </h2>
               <p className="mt-3 max-w-xl leading-relaxed text-white/70">
-                We only onboard restaurants that are halal only. These three
-                rules are part of the agreement every restaurant signs.
+                We only list fully halal kitchens. The first two rules are in
+                the agreement every restaurant signs. The third is ours.
               </p>
             </Reveal>
           </div>
@@ -317,8 +308,8 @@ export default function HowWeVerifyPage() {
               See it before you order.
             </h2>
             <p className="mx-auto mt-3 max-w-md leading-relaxed text-ink-mute">
-              The halal label, what it means, and the slaughter method sit on
-              every restaurant&apos;s page in the app.
+              Every restaurant page says the kitchen is fully halal, and shows
+              any details the restaurant has chosen to share.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-5">
               {SEALED ? (

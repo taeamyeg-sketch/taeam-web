@@ -144,7 +144,7 @@ export default function HandVsMachineExperience() {
         <p>This is not a fringe workaround. The International Islamic Fiqh Academy, the OIC&apos;s scholarly body, resolved in 1997 that slaughter should in principle be done by hand, but that mechanical slaughter of poultry is not prohibited when the conditions are met, and that one tasmiyah can cover a continuous, uninterrupted run of birds.<Cite n={5} /> Egypt&apos;s Dar al-Ifta has ruled similarly.<Cite n={14} /></p>
         <p>Canada&apos;s biggest example describes itself openly. Zabiha Halal, the Maple Lodge Farms brand, publishes in its own FAQ that an automatic rotary blade makes the cut while more than 25 Muslim blessers rotate through stations reciting the tasmiyah as each bird passes, certified by CHFCA and HMO.<Cite n={6} /> Whatever position you take on the method, that level of published detail is exactly the disclosure the whole industry should be giving you.</p>
         <Aside>
-          On Taeam, this category is labelled machine-slaughtered with its certifier named, right in the restaurant&apos;s halal breakdown. It is never hidden behind a plain halal badge, and never dressed up as hand-slaughtered.
+          On Taeam, a restaurant can choose to share its slaughter method and its certifier on its page, in its own name. When it does, machine-slaughtered is shown as machine-slaughtered, looking the same as every other method, never ranked below or above it.
         </Aside>
       </Chapter>
 
@@ -164,7 +164,7 @@ export default function HandVsMachineExperience() {
         <p>From that shared starting point, the standards split. Some accept reversible stunning for poultry under tight, measured conditions, with any bird that dies from the stun removed from the halal stream. The International Islamic Fiqh Academy accepts electric stunning for livestock but rejects it for poultry precisely because too many birds die from it. Bodies like HMA in Canada and HMC in the United Kingdom reject pre-slaughter stunning in any form.<Cite n={5} /><Cite n={8} /><Cite n={18} /></p>
         <p>Canadian law sits underneath all of this. Federal regulations require stunning before slaughter, with an explicit exemption for religious slaughter, which carries its own welfare conditions: a single continuous cut severing both carotid arteries and both jugular veins, and rapid loss of consciousness.<Cite n={9} /><Cite n={10} /> Unstunned halal slaughter is fully legal in Canada. It is also its own question, separate from hand versus machine. A hand-cut bird can still have been stunned first, which is why the two facts have to be shown separately.</p>
         <Aside>
-          This is exactly why the Taeam breakdown shows stunning as its own field, next to slaughter method and certifier, instead of folding everything into one halal badge.
+          This is why, when a restaurant on Taeam shares its details, stunning gets its own line, next to slaughter method and certifier, instead of being folded into one word.
         </Aside>
       </Chapter>
 
@@ -185,9 +185,9 @@ export default function HandVsMachineExperience() {
       <Chapter num="05" kicker="The ruling" title={<>Where scholars actually stand</>}>
         <p>This is a genuine disagreement between serious scholars, not a case of one side being fooled. On the permitting side stand the International Islamic Fiqh Academy, Egypt&apos;s Dar al-Ifta, and the certification model run by IFANCA and its Canadian affiliate.<Cite n={5} /><Cite n={14} /><Cite n={4} /> When machine-slaughtered halal launched in Canada in 2003, ISNA Canada&apos;s director general said that Islamically there is no difference between hand and machine slaughtered chicken.<Cite n={16} /></p>
         <p>On the other side, Hanafi scholarly bodies in North America have ruled that a tasmiyah attached to a button press cannot be the act of slaughter for the thousands of birds that follow it, and that meat produced this way is not halal.<Cite n={11} /><Cite n={12} /> HMA built its entire certification system on that position.<Cite n={8} /> Canada&apos;s certifiers openly disagree with each other on this exact point, and have for years.<Cite n={17} /></p>
-        <p>Taeam does not referee that dispute, and never will. Both camps include scholars people rightly trust. What we can do is make sure you never have to guess which method you are getting.</p>
+        <p>Taeam does not referee that dispute, and never will. Both camps include scholars people rightly trust. What we can do is give restaurants a clear place to tell you, and make it easy for you to ask.</p>
         <Aside>
-          We verify and display the facts: hand or machine, stunned or not, certified by whom. You decide what to do with them, with your own scholar. That rule is written into <Link href="/how-we-verify" className="font-semibold text-gold-deep underline-offset-2 hover:underline">how we verify</Link>, and we hold ourselves to it.
+          Every kitchen on Taeam promises it is fully halal. Hand or machine, stunned or not, certified by whom: those are the restaurant&apos;s details to share, and we show them in its name when it does. You decide what to do with them, with your own scholar. That rule is written into <Link href="/how-we-verify" className="font-semibold text-gold-deep underline-offset-2 hover:underline">how halal works on Taeam</Link>, and we hold ourselves to it.
         </Aside>
       </Chapter>
 
@@ -204,7 +204,7 @@ export default function HandVsMachineExperience() {
               <p>Restaurants are where it dies. When CBC Marketplace asked ten fast-food locations across the GTA whether their halal meat was hand or machine slaughtered, four could not say or got it wrong. One location even claimed its meat was machine-slaughtered when the supplier and HMA both confirmed it was actually cut by hand.<Cite n={1} /> The fact survives the supplier and the certifier, then evaporates at the counter.</p>
               <p>One more thing worth knowing: this whole debate is about chicken. There is no commercial machine for slaughtering cattle, sheep, or goats, so halal beef and lamb are cut by hand as a matter of course. The live question for red meat is stunning, not machinery.<Cite n={2} /><Cite n={8} /></p>
               <Aside>
-                Taeam&apos;s per-protein breakdown carries the method, the stunning status, and the certifier from the supplier level to your screen, so what the producer published stops evaporating on the way to your order.
+                On Taeam, a restaurant that knows its method, its stunning practice and its certifier can put them on its page, so what the producer published does not have to evaporate on the way to your order.
               </Aside>
             </div>
           </div>
@@ -255,7 +255,7 @@ export default function HandVsMachineExperience() {
       {/* ── CHAPTER 7 ── */}
       <Chapter num="07" kicker="At the counter" title={<>Three questions that settle it</>}>
         <p>Everything in this article folds down to three questions. Is the meat hand or machine slaughtered? Was the animal stunned before the cut? Who certifies it? Any restaurant that knows its own supply can answer all three in ten seconds. Most, as CBC showed, cannot.<Cite n={1} /></p>
-        <p>You should not need a journalism degree to eat dinner. Ask the three questions anywhere you eat. And where Taeam operates, you will not have to ask, because the answers are already on the listing.</p>
+        <p>You should not need a journalism degree to eat dinner. Ask the three questions anywhere you eat. On Taeam, a restaurant can share the answers on its page. If it has not, ask it: a kitchen that knows its supply can tell you.</p>
       </Chapter>
 
       {/* ── CTA ── */}
@@ -265,10 +265,10 @@ export default function HandVsMachineExperience() {
         </p>
         <Reveal className="relative mx-auto max-w-2xl">
           <h2 className="text-3xl font-black uppercase leading-tight tracking-tight text-cream sm:text-5xl">
-            Know the method <span className="text-gold">before you order.</span>
+            Ask the three <span className="text-gold">questions.</span>
           </h2>
           <p className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-white/55">
-            Hand or machine, stunned or not, certified by whom. Every restaurant, every protein, on the listing.
+            Hand or machine, stunned or not, certified by whom. Every kitchen on Taeam is fully halal, and any restaurant can share these details on its page.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-5">
             <Link href="/" className="inline-flex items-center gap-2 rounded-xl bg-gold px-7 py-4 text-sm font-black uppercase tracking-wide text-ink transition-colors hover:bg-cream">

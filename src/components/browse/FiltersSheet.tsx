@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { X, Hand, Gear, ArrowsLeftRight, CheckCircle, SlidersHorizontal } from "@phosphor-icons/react";
+import { X, Hand, Gear, ArrowsLeftRight, SlidersHorizontal } from "@phosphor-icons/react";
 import { type HalalFilter, EMPTY_HALAL_FILTER } from "@/lib/halal-filter";
 import { QUICK_FILTERS } from "@/lib/collections";
 import { useModalDialog } from "@/lib/useModalDialog";
@@ -26,8 +26,10 @@ export interface FiltersState {
 
 /**
  * The single Filters sheet — one button, one place. Quick filters up top (the
- * old collection lenses), then the halal standard (slaughter → optional
- * stunning → verified). Edits stay local until Apply.
+ * old collection lenses), then the halal details (slaughter, then optional
+ * stunning). These are the restaurant's own published details, so a method
+ * filter shows only restaurants that share that detail. There is no
+ * "Taeam Verified only" switch (2026-12-13). Edits stay local until Apply.
  */
 export function FiltersSheet({
   open,
@@ -117,7 +119,11 @@ function FiltersDialog({
 
         {/* Halal standard */}
         <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-mute">
-          Halal standard · slaughter method
+          Slaughter method
+        </p>
+        <p className="mt-1 text-xs text-ink-mute">
+          Every kitchen on Taeam is fully halal. Only restaurants that share this
+          detail are shown.
         </p>
         <div className="mt-2.5 grid grid-cols-2 gap-2 min-[360px]:grid-cols-3">
           {SLAUGHTER.map((o) => (
@@ -153,36 +159,6 @@ function FiltersDialog({
             </div>
           </>
         )}
-
-        <button
-          onClick={() => setHalal((d) => ({ ...d, verifiedOnly: !d.verifiedOnly }))}
-          className={cn(
-            "mt-5 flex w-full items-center gap-3 rounded-2xl border p-3.5 text-left transition-colors",
-            halal.verifiedOnly ? "border-ink bg-white" : "border-cream-line bg-cream-deep",
-          )}
-        >
-          <CheckCircle
-            weight={halal.verifiedOnly ? "fill" : "regular"}
-            className={cn("h-6 w-6", halal.verifiedOnly ? "text-green" : "text-ink-mute")}
-          />
-          <span className="flex-1">
-            <span className="block text-sm font-semibold text-ink">Taeam Verified only</span>
-            <span className="block text-xs text-ink-mute">Halal sourcing independently reviewed by us</span>
-          </span>
-          <span
-            className={cn(
-              "relative h-6 w-11 rounded-full transition-colors",
-              halal.verifiedOnly ? "bg-green" : "bg-cream-line",
-            )}
-          >
-            <span
-              className={cn(
-                "absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform",
-                halal.verifiedOnly ? "translate-x-[22px]" : "translate-x-0.5",
-              )}
-            />
-          </span>
-        </button>
 
         <div className="mt-6 flex gap-3">
           <button

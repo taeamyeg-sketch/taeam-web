@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!name) return { title: "Not found" };
   return {
     title: `Halal ${name} delivery in Edmonton`,
-    description: `Order halal ${name.toLowerCase()} in Edmonton on Taeam. Every kitchen verified halal, delivered hot to your door.`,
+    description: `Order halal ${name.toLowerCase()} in Edmonton on Taeam. Every restaurant is a fully halal kitchen, delivered hot to your door.`,
   };
 }
 
@@ -76,8 +76,9 @@ export default async function CuisinePage({ params }: Params) {
             Halal {name.toLowerCase()}, delivered.
           </h1>
           <p className="mt-4 max-w-xl leading-relaxed text-ink-mute">
-            Every {name.toLowerCase()} kitchen on Taeam is halal, verified by
-            us, not self-declared through a filter. Order below, or browse{" "}
+            Every {name.toLowerCase()} restaurant on Taeam is a fully halal
+            kitchen: nothing non-halal is served or kept on site. Order below,
+            or browse{" "}
             <Link href="/restaurants" className="underline underline-offset-4">
               everything in Edmonton
             </Link>

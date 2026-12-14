@@ -4,7 +4,7 @@ import HalalExperience from './HalalExperience';
 export const metadata: Metadata = {
   title: 'The halal trust gap',
   description:
-    'Almost two million Muslims in Canada still walk out of restaurants unsure the food is really halal. No single standard, unregulated certifiers, and "only the chicken is halal" labels. Here is the trust gap, and how Taeam closes it with transparency.',
+    'Almost two million Muslims in Canada still walk out of restaurants unsure the food is really halal. No single standard, unregulated certifiers, and "only the chicken is halal" labels. Here is the trust gap, and what Taeam does about it.',
   keywords: [
     'halal',
     'halal certification Canada',
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'The halal trust gap · Taeam',
     description:
-      'Canada has no single halal standard and nobody regulates the certifiers. The trust gap Canadian Muslims face, and how Taeam closes it.',
+      'Canada has no single halal standard and nobody regulates the certifiers. The trust gap Canadian Muslims face, and what Taeam does about it.',
     type: 'article',
     url: 'https://taeam.ca/halal',
     images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Taeam, the halal trust gap' }],

@@ -13,7 +13,7 @@ export interface RailItem {
 
 /**
  * A titled horizontal carousel of restaurant tiles — the scannable "Popular
- * near you" / "Taeam Verified" rows. Scrolls by touch/trackpad everywhere and
+ * near you" / "Worth the drive" rows. Scrolls by touch/trackpad everywhere and
  * with caret buttons on desktop. Scrollbar is hidden via the shared `.rail`
  * utility so it reads clean.
  */

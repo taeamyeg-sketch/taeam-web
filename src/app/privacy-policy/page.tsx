@@ -54,7 +54,7 @@ export default function PrivacyPolicyPage() {
     <LegalShell
       current="/privacy-policy"
       title="Privacy Policy"
-      updated="December 4, 2026"
+      updated="December 13, 2026"
       intro={
         <>
           This is the plain-English version of how Taeam handles your info. We
@@ -513,8 +513,7 @@ export default function PrivacyPolicyPage() {
             dietary needs and allergies are kept so it can respect them.
           </li>
           <li>
-            the halal details Taeam holds for those restaurants, and whether
-            Taeam has verified them
+            the halal details those restaurants have chosen to publish
           </li>
           <li>
             today&apos;s prayer times and Islamic date, which we work out from

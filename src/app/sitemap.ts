@@ -20,7 +20,8 @@ const STATIC_ROUTES = [
   "/halal",
   "/halal/hand-vs-machine",
   "/how-we-verify",
-  "/verify",
+  // "/verify" is intentionally absent: the retired certificate page, kept
+  // only so a printed QR still lands somewhere, and noindex.
   "/halal-check",
   "/about",
   "/drive",

@@ -5,7 +5,6 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Reveal } from "@/components/Reveal";
-import { Seal } from "@/components/Pattern";
 
 /**
  * Founding-restaurant offer. Reached only by scanning the QR on the printed
@@ -16,12 +15,12 @@ import { Seal } from "@/components/Pattern";
 export const metadata: Metadata = {
   title: "Partner with Taeam",
   description:
-    "Founding restaurant partners in Edmonton pay 12% for three months, then 15% or 17%. Weekly payouts, a tablet on us, no exclusivity, and halal verification the customer can actually read.",
+    "Founding restaurant partners in Edmonton pay 12% for three months, then 15% or 17%. Weekly payouts, a tablet on us, no exclusivity, and you choose which halal details customers see.",
   robots: { index: false, follow: false },
   openGraph: {
     title: "Partner with Taeam · Founding restaurants",
     description:
-      "12% for your first three months. Weekly payouts, no upfront cost, and a halal verification customers can read on your page.",
+      "12% for your first three months. Weekly payouts, no upfront cost, and you choose which halal details customers see on your page.",
     type: "article",
     url: "https://taeam.ca/partners",
     images: [
@@ -35,23 +34,29 @@ export const metadata: Metadata = {
   },
 };
 
-/** Mirrors the printed founding-partner sheet, in the same order. */
-const VERIFY = [
+/**
+ * Halal on Taeam, for a restaurant (2026-12-13 model). Taeam looks at supplier
+ * paperwork privately before a kitchen joins; the restaurant decides which
+ * halal details customers see; Taeam never grades, ranks or certifies. The
+ * printed founding-partner sheet used to mirror an older "What we verify"
+ * list and needs the same update.
+ */
+const HALAL = [
   {
-    title: "The certifying body",
-    copy: "Which body certifies your supplier (HMA, CHFCA, HMO) and what that standard permits.",
+    title: "The halal promise",
+    copy: "Your partner agreement says everything you serve on Taeam is halal, and no non-halal meat or poultry is prepared, stored or handled on your premises. That promise is the one thing Taeam tells customers about your kitchen.",
   },
   {
-    title: "Your supplier of record",
-    copy: "Named and dated in your file, for our verification only.",
+    title: "Your supplier paperwork",
+    copy: "Before you go live, you show us your meat suppliers and their halal certificates. We look at them privately to decide whether we can list you. It is not a certification, and we do not inspect your kitchen.",
   },
   {
-    title: "A signed attestation",
-    copy: "One page confirming your kitchen is halal only and what is on file is accurate. We check the paperwork; we do not inspect your kitchen.",
+    title: "You choose what customers see",
+    copy: "Slaughter method, stunning and your certifier are your details. Share them on your page if you want to, and they appear as shared by you. Leave them off and nothing is shown in their place.",
   },
   {
-    title: "What the customer sees",
-    copy: "The certifying body and the date we verified it, on the page where they decide.",
+    title: "No grades, no rankings",
+    copy: "We never present your kitchen as more or less halal than another, and we never put a badge or a tier on it. Customers who want to know more can ask you directly.",
   },
 ];
 
@@ -180,10 +185,10 @@ export default function PartnersPage() {
               </span>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/70">
-              On every platform, a kitchen that sources properly certified meat
-              sits beside one that typed the word into a form. Same badge, same
-              rank. Taeam is built to tell those apart, and to charge you less
-              for the privilege.
+              On every platform, a fully halal kitchen sits beside one that
+              typed the word into a form, under the same tag. Taeam lists only
+              fully halal kitchens, so yours never sits beside one that is
+              not.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <a
@@ -266,18 +271,18 @@ export default function PartnersPage() {
         </div>
       </section>
 
-      {/* ── What the verification actually is ── */}
+      {/* ── Halal on Taeam: private paperwork, the restaurant's choice ── */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
         <Reveal>
-          <Eyebrow>What we verify</Eyebrow>
+          <Eyebrow>Halal on Taeam</Eyebrow>
           <h2 className="mt-3 max-w-2xl text-3xl font-black uppercase leading-tight tracking-tight text-ink sm:text-4xl">
-            We check the paperwork you already keep.
+            We look at the paperwork you already keep. You choose what customers see.
           </h2>
         </Reveal>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_0.85fr] lg:gap-16">
           <div className="space-y-8">
-            {VERIFY.map((item, i) => (
+            {HALAL.map((item, i) => (
               <Reveal key={item.title} delay={(i % 2) * 90}>
                 <div className="grid gap-4 border-t border-cream-line pt-7 sm:grid-cols-[auto_1fr] sm:gap-8">
                   <span className="text-4xl font-black tracking-tight text-gold-deep sm:w-16 sm:text-5xl">
@@ -299,27 +304,27 @@ export default function PartnersPage() {
           <Reveal delay={120}>
             <div className="rounded-xl bg-noir p-7 text-white lg:sticky lg:top-24">
               <div className="mb-4 flex items-center gap-2">
-                <Seal className="h-4 w-4 text-gold" />
                 <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/80">
                   Your supplier stays yours
                 </span>
               </div>
               <p className="leading-relaxed text-white/70">
-                Your supplier is never published in the app and never shared
-                with another restaurant. Sourcing and pricing stay yours. What
-                the customer sees is the certifying body and the date we
-                verified it, nothing else.
+                Your suppliers are never published in the app and never shared
+                with another restaurant. Sourcing and pricing stay yours.
+                Customers see that your kitchen is fully halal, plus only the
+                details you choose to share.
               </p>
               <p className="mt-5 text-xs leading-relaxed text-white/40">
-                The attestation is your signed statement. We check the
-                paperwork behind it; we are not a halal certifier and we do not
-                inspect kitchens.
+                The halal promise is your own signed statement. We look at the
+                paperwork behind it before you join. We are not a halal
+                certifier, we do not rule on halal, and we do not inspect
+                kitchens.
               </p>
               <Link
                 href="/how-we-verify"
                 className="group mt-6 inline-flex items-center gap-1 text-sm font-semibold text-gold"
               >
-                The full verification process
+                How halal works on Taeam
                 <span
                   aria-hidden
                 >

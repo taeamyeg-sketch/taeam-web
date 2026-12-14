@@ -110,7 +110,7 @@ export default async function HomePage() {
           </h2>
           <p className="mt-3 max-w-xl leading-relaxed text-ink-mute">
             Ask, earn, deliver, discover. Every part of Taeam runs on one
-            promise: if it&apos;s on here, the halal is disclosed, not assumed.
+            promise: every kitchen on it is fully halal.
           </p>
         </Reveal>
         <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-12">

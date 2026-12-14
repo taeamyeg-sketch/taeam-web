@@ -15,7 +15,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Taeam",
     short_name: "Taeam",
     description:
-      "Taeam is Edmonton's halal food delivery app. Every kitchen on Taeam is halal, verified not filtered.",
+      "Taeam is Edmonton's halal food delivery app. Every restaurant on Taeam is a fully halal kitchen.",
     start_url: "/",
     display: "browser",
     background_color: "#faf6ee",
