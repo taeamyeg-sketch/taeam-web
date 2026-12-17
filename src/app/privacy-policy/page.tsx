@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalContactLine, LegalMail, LegalSection, LegalShell } from "@/components/legal/LegalShell";
+import { PRIVACY_EMAIL } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -46,6 +47,11 @@ const linkClass =
  * what the ticket carries and who holds it. Mirrors privacy policy version
  * 2026-12 in the app.
  *
+ * 2026-12-16: privacy@ replaces contact@ for privacy questions (contact@ never
+ * opened a ticket) and the Privacy Officer is named. The app still says
+ * contact@ until its next policy version; the backend turns a privacy request
+ * sent there into a ticket (routes/api/inbound.js).
+ *
  * The section ids are load-bearing: they are the anchors this page has always
  * published, so /privacy-policy#sharing and #cookies still resolve.
  */
@@ -54,7 +60,7 @@ export default function PrivacyPolicyPage() {
     <LegalShell
       current="/privacy-policy"
       title="Privacy Policy"
-      updated="December 13, 2026"
+      updated="December 16, 2026"
       intro={
         <>
           This is the plain-English version of how Taeam handles your info. We
@@ -63,7 +69,7 @@ export default function PrivacyPolicyPage() {
           what we need to run your account and get your food to you, we
           don&apos;t sell your data, some of it is handled by companies outside
           Canada, the app shows ads if you choose to watch one, and you can
-          email us any time at <LegalMail /> to see, fix, or delete what we
+          email us any time at <LegalMail>{PRIVACY_EMAIL}</LegalMail> to see, fix, or delete what we
           have on you.
         </>
       }
@@ -452,7 +458,7 @@ export default function PrivacyPolicyPage() {
           you can withdraw a consent you previously gave.
         </p>
         <p>
-          To do any of these, email <LegalMail /> from the address on your
+          To do any of these, email <LegalMail>{PRIVACY_EMAIL}</LegalMail> from the address on your
           account, or{" "}
           <Link href="/delete-account" className={linkClass}>
             delete your account here
@@ -585,7 +591,7 @@ export default function PrivacyPolicyPage() {
           </Link>{" "}
           say. We don&apos;t knowingly collect information from anyone under
           18. If you think someone under 18 has given us their information,
-          email <LegalMail /> and we&apos;ll delete it.
+          email <LegalMail>{PRIVACY_EMAIL}</LegalMail> and we&apos;ll delete it.
         </p>
       </LegalSection>
 
@@ -601,7 +607,8 @@ export default function PrivacyPolicyPage() {
 
       <LegalSection id="contact" title="Contact">
         <p>
-          Privacy questions, data requests, or anything else: <LegalMail />.
+          Privacy Officer, for privacy questions, data requests, or anything
+          else: <LegalMail>{PRIVACY_EMAIL}</LegalMail>.
         </p>
         <LegalContactLine />
         <p>
